@@ -1,0 +1,168 @@
+[site]
+name = "Ciel Operating System"
+repo = "https://github.com/sammwyy/ciel"
+author = "sammwy"
+author_url = "https://sammwy.com/"
+
+[release]
+version = "1.2.0"
+tag = "v1.2.0"
+date = "29 Dec 2026"
+iso_filename = "ciel-1.2.0.iso"
+iso_size_mib = "5.35 MiB"
+iso_bytes = 5611520
+iso_sha256 = "660954e4d8a3b0c1f89cde3a39631d5d5d9351add15ff6fccb7a97ef6c3fb960"
+
+[screenshots]
+desktop_version = "1.2.0"
+desktop_full = "img/desktop-1.2.0.png"
+desktop_thumb = "img/desktop-1.2.0.png"
+desktop_alt = "Files, Settings and the Start menu in Ciel 1.2.0"
+terminal_full = "img/terminal-1.2.0.png"
+surftable_full = "img/surftable.png"
+surftable_thumb = "img/surftable-small.png"
+
+[dev]
+commit = "de24527"
+toolchain = "GCC 15.2.1 and GNU ld 2.44"
+qemu_version = "QEMU 9.2.4"
+free_ram_8m_bare_kib = 4060
+free_ram_8m_nic_audio_kib = 3636
+nic_audio_cost_kib = 424
+pre_gfx_free_kib = 5512
+pre_gfx_before_kib = 5380
+pre_gfx_gain_kib = 132
+
+[[nav]]
+id = "home"
+label = "Home"
+href = "index.html"
+
+[[nav]]
+id = "download"
+label = "Downloads"
+href = "download.html"
+
+[[nav]]
+id = "hardware"
+label = "Hardware"
+href = "hardware.html"
+
+[[nav]]
+id = "desktop"
+label = "User guide"
+href = "desktop.html"
+
+[[dev.build_sizes]]
+component = "Kernel in memory"
+bytes = 860817
+description = "Code, data and zero-filled BSS"
+
+[[dev.build_sizes]]
+component = "Flat kernel"
+bytes = 610944
+description = "Boot image payload without BSS"
+
+[[dev.build_sizes]]
+component = "32 driver modules"
+bytes = 355268
+description = "ELF files before ISO padding"
+
+[[dev.build_sizes]]
+component = "CDI2 index"
+bytes = 3636
+description = "72 match slots and 4 dependencies"
+
+[[dev.build_sizes]]
+component = "Production ISO"
+bytes = 5771264
+description = "Live system without test fixtures"
+
+[[dev.build_sizes]]
+component = "Test ISO"
+bytes = 8407040
+description = "System with tests and fixtures"
+
+[[dev.ram_measurements]]
+ram = "4 MiB"
+cpu = "Pentium"
+devices = "No network or audio"
+free_kib = 1784
+
+[[dev.ram_measurements]]
+ram = "4 MiB"
+cpu = "Pentium"
+devices = "e1000 (82540EM) + AC'97"
+free_kib = 1360
+
+[[dev.ram_measurements]]
+ram = "4 MiB"
+cpu = "Pentium"
+devices = "APM, ACPI off"
+free_kib = 1896
+
+[[dev.ram_measurements]]
+ram = "8 MiB"
+cpu = "Pentium"
+devices = "No network or audio"
+free_kib = 4060
+
+[[dev.ram_measurements]]
+ram = "8 MiB"
+cpu = "Pentium"
+devices = "e1000 (82540EM) + AC'97"
+free_kib = 3636
+
+[[dev.ram_measurements]]
+ram = "8 MiB"
+cpu = "Pentium II"
+devices = "PRO/100 (82557B) + UHCI"
+free_kib = 4000
+
+[[dev.ram_measurements]]
+ram = "8 MiB"
+cpu = "Pentium III"
+devices = "PRO/100 (82558A) + OHCI"
+free_kib = 4016
+
+[[dev.ram_measurements]]
+ram = "8 MiB"
+cpu = "Athlon"
+devices = "RTL8139 + ES1370"
+free_kib = 3720
+
+[[dev.ram_measurements]]
+ram = "8 MiB"
+cpu = "Opteron G1"
+devices = "82544GC + ICH6 HDA + EHCI"
+free_kib = 3584
+
+[[dev.ram_measurements]]
+ram = "8 MiB"
+cpu = "Phenom"
+devices = "82574L + ICH9 HDA"
+free_kib = 3600
+
+[[dev.ram_measurements]]
+ram = "8 MiB"
+cpu = "Core 2 Duo"
+devices = "2 CPUs, PCnet, SVGA II, laptop ACPI"
+free_kib = 3792
+
+[[dev.ram_measurements]]
+ram = "8 MiB"
+cpu = "Core Duo"
+devices = "1 CPU, VirtIO VGA, xHCI, USB ECM"
+free_kib = 3956
+
+[[dev.ram_measurements]]
+ram = "8 MiB"
+cpu = "Pentium II"
+devices = "Rage 128 Pro + UHCI + USB Audio"
+free_kib = 3756
+
+[[dev.ram_measurements]]
+ram = "8 MiB"
+cpu = "Pentium III"
+devices = "Radeon RV100"
+free_kib = 4044

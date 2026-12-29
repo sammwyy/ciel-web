@@ -1,0 +1,13 @@
+build_type: custom
+pipeline:
+  build:
+    image: python:3.13-alpine
+    commands:
+      - pip install --no-cache-dir -r requirements.txt
+      - python3 build.py
+  test:
+    commands:
+      - python3 build.py --check
+  deploy:
+    static: true
+    artifact: dist

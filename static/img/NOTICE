@@ -1,0 +1,12 @@
+The 48px Settings icons (accounts, connections, datetime, defaults, disk,
+keys, monitor, mouse, palette and sounds) are adapted from the supplied
+Ciel Settings design reference.
+
+Except for these and the Ciel swallow (ciel and ciel_white), the BMPs are conversions
+and adaptations of the KDE 3.5.10 Crystal SVG theme by Everaldo.com Design
+Studio and the KDE Artists. Copyright (C) 2002 and following years KDE Artists.
+
+GNU LGPL version 2.1 with the Crystal SVG artwork add-on. The original artwork,
+copyright and license notice, and license text are in ../../third_party/crystalsvg/
+(LICENSE.crystalsvg and LGPL-2.1.txt). The same terms apply to the packed
+copies in atlas.bin.

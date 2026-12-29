@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% set sidebar_blocks = ["live_cd"] %}
+{% set toc = [
+  ("build", "Build the ISO"),
+  ("sizes", "Build sizes"),
+  ("sdk", "Compile an app"),
+  ("install", "App bundles"),
+  ("libraries", "SDK libraries"),
+  ("ports", "C and C++ ports"),
+  ("testing", "Testing"),
+] %}
+{% block title %}Development{% endblock %}
+{% block content %}<div class="block" id="build">
+<h2>Build Ciel on Linux</h2>
+<div class="inner"><p>Use the <a href="{{ release.source_zip_url }}">Ciel {{ release.version }} source ZIP</a> for the live CD release or <a href="{{ site.main_zip_url }}">main</a> for the <a href="hardware.html#devices">new drivers</a> and laptop power management. Unpack the archive and open a terminal at its root.</p><p>Install GNU Make, GCC with 32-bit libgcc, Binutils, NASM, Python 3.11 or newer, xorriso and QEMU for x86. See the <a href="{{ release.blob_url }}/docs/guide.md#boot">Fedora package list</a>.</p><pre>make -j"$(nproc)"
+qemu-system-i386 -m 16 -vga std -boot d -cdrom build/ciel.iso</pre>
+<p>The normal build writes <code>build/ciel.iso</code>. For audio, networking and VirtIO RNG, use <code>make run MEM=8</code>. The launcher's USB image needs qemu-img and dosfstools.</p>
+<p>For downloads larger than RAM, install e2fsprogs and run <code>make run DATA=disk</code>. Save to your home directory. QEMU discards the 128 MiB EXT2 disk on exit. Use <code>DATA=ram</code> for a RAM-only home.</p>
+<h3 id="sizes">Development build sizes</h3>
+<p class="last">The <a href="{{ site.main_blob_url }}/docs/hardware-catalog.md#release-measurements">hardware catalog</a> records these sizes for the driver changes through <code>{{ dev.commit }}</code>, built with {{ dev.toolchain }}. See <a href="download.html#verify">Verify your download</a> for the {{ release.version }} ISO.</p></div>
+<table class="matrix" cellspacing="0" cellpadding="0">
+<tr><th scope="col" style="width:32%">Component</th><th scope="col" style="width:19%">Bytes</th><th scope="col" class="end">What the size includes</th></tr>
+{% for row in dev.build_sizes -%}
+<tr{% if loop.index is even %} class="alt"{% endif %}><th scope="row" class="row">{{ row.component }}</th><td>{{ row.bytes | comma }}</td><td class="end">{{ row.description }}</td></tr>
+{% endfor -%}
+</table>
+<p class="hint">The BIOS loader protects kernel copies from interrupts. Rebuild the loader and kernel together so both use the same boot record. <a href="hardware.html#checks">Check a driver or diagnose a boot problem &raquo;</a></p>
+</div>
+<div class="block" id="sdk">
+<h2>Compile an SDK example</h2>
+<div class="inner"><p>The SDK wrapper supplies Ciel headers, libraries, startup files and the linker script. It uses GCC on the host to produce a 32-bit ELF program.</p><pre>make sdk
+sdk/i686-ciel-gcc sdk/examples/hello.c -o hello.elf</pre><p>To run the example inside Ciel, build the test ISO and start it in QEMU.</p><pre>make build/ciel-test.iso
+qemu-system-i386 -m 16 -vga std -boot d -cdrom build/ciel-test.iso</pre><p class="last">In the test system, run <code>/tests/hello.elf</code>. The regular live CD omits the tests folder.</p></div>
+</div>
+<div class="block" id="install">
+<h2>Add an application to the start menu</h2>
+<div class="inner"><p>For a desktop app, place <code>main.c</code> and <code>manifest</code> in <code>apps/demo/</code> in the source tree. Use <a href="{{ release.tree_url }}/apps/about">About Ciel</a> as a working example. The build stages the bundle in <code>/apps/demo.app/</code>.</p><p>For a personal installation, copy the complete built bundle to <code>~/.apps/</code> in Ciel. Run <code>refresh</code> after adding or removing it. To keep it after a reboot, use a <a href="desktop.html#storage">persistent profile</a>.</p><a href="{{ release.blob_url }}/docs/programs.md#bundle-layout-and-installation">Bundle layout and manifest reference &raquo;</a></div>
+</div>
+<div class="block" id="libraries">
+<h2><a class="more" href="{{ site.main_blob_url }}/docs/programs.md#format-libraries">Library reference &raquo;</a>SDK libraries on main</h2>
+<table class="index" cellspacing="0" cellpadding="0">
+<tr><th scope="row">Desktop</th><td>Native menus, dialogs, multiple windows and <a href="{{ site.main_blob_url }}/docs/programs.md#file-drag-and-drop">file drag &amp; drop</a>. A drag carries paths rather than file contents and leaves the clipboard alone.</td></tr>
+<tr><th scope="row">Data formats</th><td>Read INI, JSON and XML incrementally. Write INI and JSON. Unicode helpers handle normalization and grapheme boundaries.</td></tr>
+<tr><th scope="row">Compression</th><td>Stream ZIP and TAR archives, including compressed TAR files. Codecs cover DEFLATE, bzip2, LZMA, XZ and Zstandard.</td></tr>
+<tr><th scope="row">Images and text</th><td>Scale JPEG and PNG during decoding and rasterize fonts with libfont. The document libraries read PDF, DOCX and ODT.</td></tr>
+<tr><th scope="row">Networking</th><td>IPv4 and IPv6 sockets, DNS and verified HTTPS. The command-line clients can request gzip and resume interrupted transfers when the server supports it.</td></tr>
+</table>
+<p class="hint"><a href="desktop.html#browser">Surftable</a> uses separate HTML and CSS libraries to read markup and apply styles without running scripts.</p>
+</div>
+<div class="block" id="ports">
+<h2><a class="more" href="{{ site.main_blob_url }}/docs/programs.md#sdk-wrapper">SDK wrapper &raquo;</a>Porting C and C++ programs</h2>
+<div class="inner"><p>Recompile source against Ciel's C library and math routines. The SDK on main includes threads, signals, sockets, pseudo-terminals and file mappings. It does not run Linux binaries.</p>
+<p>For the optional C++17 subset, install Clang and try this with your own <code>demo.cpp</code>:</p>
+<pre>make cxx-sdk
+sdk/i686-ciel-clang++ -Os demo.cpp -o demo.elf</pre>
+<p class="last">The <a href="{{ site.main_blob_url }}/docs/programs.md#optional-c-sdk">C++ SDK</a> provides strings, containers, smart pointers and a limited exception runtime. It does not include the full standard library.</p></div>
+</div>
+<div class="block" id="testing">
+<h2><a class="more" href="{{ site.main_blob_url }}/docs/guide.md#testing">Test dependencies &raquo;</a>Run the tests</h2>
+<p class="hint">The development build passed the following checks. Run the QEMU suites one at a time because they share QMP port 4455.</p>
+<table class="index" cellspacing="0" cellpadding="0">
+<tr><th scope="row">make test</th><td>Run the host tests, including driver models.</td></tr>
+<tr><th scope="row">make -j16 storage-test</th><td>Exercise disk and USB drivers on disposable images.</td></tr>
+<tr><th scope="row">make check</th><td>Run host tests and 32 QEMU checks in sequence. Verify that production excludes test files and self-tests.</td></tr>
+<tr><th scope="row">make -j16 verify-reproducible</th><td>Compare the kernel and ISO from two clean builds.</td></tr>
+<tr><th scope="row">make -j16 E1000=builtin</th><td>Build a separate variant with e1000 in the kernel. This omits the module loader, CDI2 index, driver modules and Wi-Fi firmware.</td></tr>
+</table>
+<div class="inner"><p>To repeat the 8 MiB desktop test and <a href="hardware.html#measurements">{{ dev.ram_measurements|length }} memory measurements</a>, use the default modular build from main.</p>
+<pre>make -j16
+make -j16 build/ciel-test.iso
+python3 tests/qemu/qemu_test.py --iso build/ciel.iso --mem 8
+python3 tests/qemu/hardware_memory.py build/ciel.iso --catalog</pre>
+<p class="last">Run <code>python3 tools/driver_sizes.py build</code> to compare file sizes with the memory each module occupies after loading.</p></div>
+</div>
+{% endblock %}

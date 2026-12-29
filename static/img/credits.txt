@@ -1,0 +1,26 @@
+Ciel desktop artwork
+KDE 3.5.10 Crystal SVG by Everaldo.com Design Studio and the KDE Artists.
+Copyright (C) 2002 and following years KDE Artists.
+LGPL 2.1 with the Crystal SVG artwork add-on.
+See LICENSE.crystalsvg, LGPL-2.1.txt and the original Ciel NOTICE here.
+Source PNGs are in crystalsvg/ in this directory.
+
+Ciel revision 4c67fc4b34a2210edf9152703340b581a4d7399f
+https://github.com/sammwyy/ciel/tree/4c67fc4b34a2210edf9152703340b581a4d7399f/resources/icons
+
+32 pixel BMPs converted to PNG on white for legacy browsers.
+Files  files.png <- folder.bmp
+Terminal  terminal.png <- terminal.bmp
+Text Editor  editor.png <- editor.bmp
+Image Viewer  images.png <- image.bmp
+Media Player  audio.png <- music.bmp
+Settings  settings.png <- settings.bmp
+Live CD  computer.png <- computer.bmp
+Site button  ciel_white.bmp (Ciel swallow, outside Crystal SVG)
+Download arrow, Task Manager and processor: down.bmp, taskmgr.bmp, chip.bmp.
+Desktop screenshot: sammwyy/ciel, v1.0.1, docs/desktop.png (also scaled to 272 x 204).
+Desktop and Terminal 1.1.1: captured in QEMU with 8 MiB from the release ISO.
+Surftable preview: Ciel development build cbcd8f6, QEMU with 8 MiB.
+The desktop and browser thumbnails are scaled from 800 x 600 to 272 x 204.
+
+Ciel-tan is the Ciel project mascot, separate from the Crystal SVG icon set.

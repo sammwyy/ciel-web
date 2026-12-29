@@ -1,0 +1,115 @@
+/* Ciel. Layout for an 800px screen. Artwork is optional. */
+body { margin:0; padding:0; background:#eef7ff url(img/lines.gif) repeat; color:#1c2c42; }
+body,td,th { font:13px/18px Verdana,Arial,sans-serif; }
+img {border:0; vertical-align:middle}
+a {color:#104fa0; text-decoration:underline}
+a:visited {color:#4d529c}
+a:hover, a:focus {color:#c33c16}
+table {border-collapse:collapse}
+td,th {padding:0; vertical-align:top}
+#sky {height:118px; min-width:580px; overflow:hidden; background:#124da1 url(img/sky-edge.png) repeat-x}
+#sky h1 {margin:0; background:url(img/sky.png) center top no-repeat; font:normal 34px Arial,sans-serif}
+#sky a {display:block; margin:0 auto; width:780px; height:118px; color:#fff; text-decoration:none; text-indent:-4000px}
+#bar {background:#226ab2 url(img/nav.gif) repeat-x; border-top:1px solid #305b94; border-bottom:1px solid #8fb1cc}
+#bar table,.sheet {width:780px; margin:0 auto}
+#bar td {text-align:center; background:url(img/nav.gif) repeat-x; border-left:1px solid #2a62a1; border-right:1px solid #2a62a1; width:130px}
+#bar a {color:#fff; display:block; border-left:1px solid #97c2e9; height:27px; line-height:27px; text-decoration:none; font-weight:bold; font-size:12px}
+#bar a.here, #bar a:hover, #bar a:focus {background:#e1edf8 url(img/on.gif) repeat-x; color:#0a4585}
+.sheet {background:white;border-left:1px solid #94b4d1;border-right:1px solid #94b4d1}
+#links {padding:9px 0 0 9px;width:170px}
+#content {padding:9px}
+.block {margin:0 0 9px;border:1px solid #a4bfd8;background:#fff}
+.block h2 {background:#e3f0ff url(img/title.gif) repeat-x; color:#1d4c8c; border-bottom:1px dotted #91b0d3; margin:0; padding:0 9px; font:normal 18px/29px 'Trebuchet MS',Arial,sans-serif;letter-spacing:.2px}
+#links h2 {font:bold 12px/22px Verdana,Arial,sans-serif; background:#d9ebff url(img/side.gif) repeat-x; border-bottom:1px solid #a4bfd8; padding:0 7px}
+#links p {font:12px/17px Verdana,Arial,sans-serif; margin:7px}
+#links ul {list-style:none;margin:0;padding:3px 8px 6px}
+#links li {padding:3px 0; font-size:12px; line-height:17px;border-bottom:1px dotted #bdcfe0}
+#links li a {text-decoration:none;color:#1e4d88;display:block}
+#links li a:hover {text-decoration:underline}
+#links img {margin-right:4px}
+#links .small {font-size:11px; color:#455f80}
+#links .label {text-align:center; margin:12px 0}
+.inner {padding:9px 10px}
+p {margin:0 0 10px}
+h3 {font:bold 14px/20px Verdana,Arial,sans-serif;color:#174789;margin:6px 0}
+h3 img {margin-right:7px}
+.shot {text-align:center; width:278px; font:11px/18px Verdana,Arial,sans-serif}
+.shot img {padding:2px;border:1px solid #86a1c1}
+#intro {padding-right:12px}
+.apps {width:100%}
+.apps td {text-align:center;padding:8px 0 7px;font-size:11px;line-height:18px;width:16%}
+.apps a:hover {text-decoration:underline}
+.apps img {margin-bottom:2px}
+.index {width:100%}
+.index td {padding:5px 7px; border-top:1px dotted #bbcedf;font-size:12px;line-height:17px}
+.index th {font-size:12px;white-space:nowrap;font-weight:bold;padding:5px 8px;border-top:1px dotted #bbcedf;text-align:left;color:#315381;background:#f2f7fd}
+#footer {border-top:1px solid #9ebad6;border-bottom:1px solid #94b4d1; background:#dfebfa url(img/foot.gif) repeat-x; font:11px/27px Verdana,Arial,sans-serif; color:#395a7d;padding:0 10px}
+#footer span {float:right}
+#footer a {color:#214e81}
+pre,code {font:13px/18px 'Courier New',monospace;color:#103e69}
+pre {padding:7px 8px;border:1px solid #b7cadb;background:#eff6fc;margin:9px 0}
+ol,ul {margin:6px 0;padding-left:20px}
+li {margin:0;padding:2px 0}
+.note {font-size:12px;line-height:16px;color:#475f7e}
+.apps code {font:12px/16px 'Courier New',monospace;color:#425f78}
+.apps a {text-decoration:underline}
+.more {float:right; font:11px/29px Verdana,Arial,sans-serif; letter-spacing:normal}
+#bar td {width:195px}
+#links .toc li {line-height:16px}
+#links .toc a {color:#104c8a}
+#links strong {color:#233e62}
+.block h2 img {margin-right:5px}
+.inner p.last {margin-bottom:0}
+.post {padding:8px 10px 9px; border-bottom:1px dotted #b4c8db}
+.post p {margin:3px 0 0;font-size:12px;line-height:17px}
+.post strong {color:#254e88}
+.date {float:right;font-size:11px;color:#526983}
+a.more {color:#104fa0}
+.feature td {font-size:12px;line-height:17px;padding:7px 8px;vertical-align:middle;border-bottom:1px dotted #b8cee1}
+.feature td.symbol {width:32px;padding-right:0}
+.feature strong {display:block}
+.feature {width:100%}
+.matrix {width:100%;table-layout:fixed}
+.matrix th,.matrix td {font:12px/17px Verdana,Arial,sans-serif;padding:5px 7px;border:1px solid #cbddec;border-left:0;border-top:0}
+.matrix th {text-align:left;font-weight:bold;background:#e3effc;color:#244877}
+.matrix th.row {background:#f1f7fe;color:#2d4d75}
+.matrix .alt td {background:#f8fbff}
+.matrix .end {border-right:0}
+.matrix code, .index code {font-size:12px}
+.matrix .ready,.ready {color:#176631}
+.matrix .limit,.limit {color:#945700}
+.matrix .no,.no {color:#a12e21}
+.matrix td strong {font-size:11px}
+.hint {font:12px/17px Verdana,Arial,sans-serif;color:#415a77;margin:7px 10px 9px}
+#content {width:581px}
+#intro p {margin-bottom:9px}
+.package {background:#f3f9ff;border-bottom:1px solid #bccee4;width:100%}
+.package td {padding:12px 9px;vertical-align:middle}
+.package .symbol {width:32px;padding-right:0}
+.package a {font:bold 17px/23px Arial,sans-serif}
+.package .note {margin-top:3px}
+.sum {font:12px/18px 'Courier New',monospace;color:#173e66;white-space:nowrap}
+.inner h3 {margin-top:9px}
+.apps td {vertical-align:top}
+.hint a {white-space:nowrap}
+#footer span {white-space:nowrap}
+
+/* The CD courier. */
+.postcard {background:#f4faff url(img/post-clear.png) left center no-repeat; border:1px solid #94b8dc; margin-bottom:9px}
+.courier {text-align:center; width:212px; vertical-align:middle}
+.postcard .courier {height:194px}
+.postcard .actions {vertical-align:middle; padding:0 31px 0 6px}
+.actions div {color:#34557d; font:12px/18px Verdana,Arial,sans-serif}
+.actions a {color:#164f9e; font:bold 21px/28px 'Trebuchet MS', Arial,sans-serif; text-decoration:none}
+.actions .first a {color:#175e78; font-size:17px}
+.actions .first {padding:13px 0 0; margin-top:13px; border-top:1px dotted #7faad7}
+.actions a:hover,.actions a:focus {color:#c33c16;text-decoration:underline}
+.actions img {float:left; margin:5px 11px 6px 0}
+.actions div div {margin-left:43px}
+.delivery .courier {width:184px;background:#fff}
+.offer {vertical-align:top; padding-top:5px}
+.offer .inner {padding-right:0}
+.offer .package {background:#fff; border-bottom:1px dotted #a6c5df}
+.offer .package td {padding-bottom:8px; padding-top:8px}
+.offer .last {font:11px/16px Verdana,Arial,sans-serif}
+.delivery .courier {padding:7px 0 8px}

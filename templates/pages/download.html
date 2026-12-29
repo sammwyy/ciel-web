@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% set nav_active = "download" %}
+{% set sidebar_blocks = ["site_button"] %}
+{% set toc = [
+  ("iso", "Live CD image"),
+  ("verify", "Verify your ISO"),
+  ("start", "Boot the CD"),
+  ("included", "What's included"),
+  ("source", "Source archives"),
+] %}
+{% block title %}Downloads{% endblock %}
+{% block content %}<div class="block" id="iso">
+<h2>Ciel {{ release.version }} &ndash; Live CD</h2>
+<table class="delivery" width="100%" cellpadding="0" cellspacing="0"><tr><td class="offer">
+<table class="package" cellspacing="0" cellpadding="0">
+<tr><td class="symbol"><a href="{{ release.iso_url }}"><img src="img/down.png" width="32" height="32" alt="Download ISO"></a></td><td><a href="{{ release.iso_url }}">Download {{ release.iso_filename }}</a><div class="note">Prebuilt ISO &nbsp; &middot; &nbsp; 32-bit x86 &nbsp; &middot; &nbsp; {{ release.iso_size_mib }} &nbsp; &middot; &nbsp; GitHub Releases</div></td></tr></table>
+<!-- Additional download sources for this exact ISO can go here. Use a regular link for each mirror or .torrent file. Update size, version and checksum together when the release changes. -->
+<div class="inner"><p>Boot from a CD/DVD drive with <b>legacy BIOS</b>. In a virtual machine, attach the ISO to the optical drive. UEFI and direct USB boot are unsupported.</p>
+<p class="last">Released {{ release.date }} &nbsp; &middot; &nbsp; <a href="{{ release.tag_url }}">Release notes</a> &nbsp; &middot; &nbsp; <a href="hardware.html">System requirements</a></p></div>
+</td><td class="courier"><img src="img/ciel-tan.png" width="184" height="184" alt="Ciel-tan with the live CD"></td></tr></table>
+</div>
+<div class="block" id="verify">
+<h2>Verify your download</h2>
+<div class="inner"><p>The ISO is <b>{{ release.iso_bytes | comma }} bytes</b>. Compare the SHA-256 checksum with the value below.</p>
+<div class="sum">{{ release.iso_sha256 }}</div>
+<pre>sha256sum {{ release.iso_filename }}</pre><div class="note">On Windows, open Command Prompt in the download folder and run<br><code>certutil -hashfile {{ release.iso_filename }} SHA256</code></div></div>
+</div>
+<div class="block" id="start">
+<h2>Boot the live CD</h2>
+<div class="inner"><p>With QEMU installed, run this command in the folder containing the ISO.</p><pre>qemu-system-i386 -m 16 -vga std -boot d -cdrom {{ release.iso_filename }}</pre>
+<p>Press <b>Enter</b> for the desktop. At Log in, use <b>sammy</b> with the public demo password <b>1234</b>. Leave the CD attached. The live session is temporary.</p><a href="desktop.html#qemu">First boot with networking &raquo;</a> &nbsp; &nbsp; <a href="desktop.html#storage">Keeping your files &raquo;</a></div>
+</div>
+<div class="block" id="included">
+<h2 id="archive"><a class="more" href="{{ site.releases_url }}">GitHub releases &raquo;</a>What's included?</h2>
+<table class="index" cellspacing="0" cellpadding="0">
+<tr><th scope="row">Live CD</th><td><a href="desktop.html#apps">Desktop applications</a>, <a href="desktop.html#browser">Surftable</a>, <a href="desktop.html#archiver">Archiver</a>, Brush, Document Viewer, ten games and a text console.</td></tr>
+<tr><th scope="row">Hardware in {{ release.version }}</th><td>USB and SD storage, <a href="hardware.html#video">virtual display drivers</a>, Ethernet and experimental <a href="hardware.html#network">RTL8821CE Wi-Fi</a>. Wireless tests used a simulated radio.</td></tr>
+<tr><th scope="row">Development</th><td><a href="development.html#build">Build from main</a> for OHCI, USB hubs, USB Ethernet and audio, ATI acceleration and <a href="hardware.html#laptops">laptop controls</a>. The hardware tables mark these additions as <strong class="limit">Dev</strong>.</td></tr>
+</table>
+
+</div>
+<div class="block" id="source">
+<h2>Source code</h2>
+<table class="index" cellspacing="0" cellpadding="0">
+<tr><th scope="row">Ciel {{ release.version }}</th><td><a href="{{ release.source_zip_url }}">Source ZIP</a> &nbsp; &middot; &nbsp; <a href="development.html#build">Build instructions</a></td></tr>
+<tr><th scope="row">Development</th><td><a href="{{ site.main_zip_url }}">Latest source ZIP</a> &nbsp; &middot; &nbsp; <a href="{{ site.commits_url }}">Recent changes</a></td></tr>
+</table>
+
+</div>
+{% endblock %}

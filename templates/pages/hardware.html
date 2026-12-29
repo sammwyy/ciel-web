@@ -1,0 +1,186 @@
+{% extends "base.html" %}
+{% set nav_active = "hardware" %}
+{% set sidebar_blocks = ["live_cd"] %}
+{% set toc = [
+  ("requirements", "Requirements"),
+  ("memory", "RAM and resolution"),
+  ("devices", "Storage and USB"),
+  ("laptops", "Laptop support"),
+  ("network", "Ethernet &amp; Wi-Fi"),
+  ("audio", "Audio"),
+  ("video", "Video adapters"),
+  ("filesystems", "Filesystems"),
+  ("entropy", "HTTPS and TPM"),
+  ("cpu", "CPU features"),
+  ("profiles", "Memory profiles"),
+  ("measurements", "Free RAM in QEMU"),
+  ("launcher", "QEMU options"),
+  ("checks", "Driver checks"),
+] %}
+{% block title %}Hardware{% endblock %}
+{% block content %}<div class="block" id="requirements">
+<h2><a class="more" href="{{ site.main_blob_url }}/docs/hardware-catalog.md">Full hardware catalog &raquo;</a>Hardware compatibility</h2>
+<p class="hint">These tables cover the <a href="download.html">{{ release.version }} live CD</a>. Entries marked <strong class="limit">Dev</strong> require a <a href="development.html#build">build from main</a>. Tests used virtual machines and host models. No physical PCs were tested.</p>
+<table class="index" cellspacing="0" cellpadding="0">
+<tr><th scope="row">Processor</th><td>Pentium-class 32-bit x86 with CPUID, PSE and x87.</td></tr>
+<tr><th scope="row">Boot device</th><td>Legacy BIOS with El Torito CD/DVD boot. Leave the disc attached. A built-in storage driver must be able to read it after boot.</td></tr>
+<tr><th scope="row">Boot limits</th><td><strong class="no">Unsupported</strong> &nbsp; UEFI boot and direct USB boot.</td></tr>
+<tr><th scope="row">PCI / ISA PnP</th><td><strong class="limit">Dev</strong> &nbsp; Ciel checks PCI revisions against the CDI2 driver index and reserves resources assigned by the BIOS before starting ISA drivers.</td></tr>
+<tr><th scope="row">First test</th><td>Try the live CD without a hard disk. <a href="desktop.html#qemu">Start QEMU &raquo;</a></td></tr>
+</table>
+
+</div>
+<div class="block" id="memory">
+<h2>Guest memory and display</h2>
+<table class="matrix" cellspacing="0" cellpadding="0">
+<tr><th scope="col" style="width:19%">Guest RAM</th><th scope="col" style="width:24%">Profile</th><th scope="col" class="end">Display</th></tr>
+<tr><th scope="row" class="row">4 MiB</th><td>Text console</td><td class="end">Command shell in text mode.</td></tr>
+<tr class="alt"><th scope="row" class="row">8 MiB</th><td>Desktop</td><td class="end"><strong class="ready">Minimum</strong> for an 800 &times; 600 desktop.</td></tr>
+<tr><th scope="row" class="row">16 MiB</th><td>Desktop</td><td class="end">Up to 1280 &times; 720 in the QEMU example.</td></tr>
+<tr class="alt"><th scope="row" class="row">64 MiB</th><td>Desktop</td><td class="end">1920 &times; 1080 in the same setup.</td></tr>
+</table>
+<p class="hint">QEMU reported a 1920 &times; 1080 monitor. Available modes depend on the display adapter, monitor and video memory. <a href="#measurements">Compare free RAM with different drivers &raquo;</a></p>
+</div>
+<div class="block" id="devices">
+<h2><a class="more" href="{{ site.main_blob_url }}/docs/live.md#pc-device-coverage">Test details &raquo;</a>Storage, USB and input</h2>
+<table class="matrix" cellspacing="0" cellpadding="0">
+<tr><th scope="col" style="width:24%">Controller</th><th scope="col" style="width:19%">Tested with</th><th scope="col" class="end">Support and limits</th></tr>
+<tr><th scope="row" class="row">IDE / ATAPI</th><td><strong class="ready">QEMU</strong></td><td class="end">ATA disks, live CD and data discs. Non-system optical drives detect disc changes.</td></tr>
+<tr class="alt"><th scope="row" class="row">PCI IDE<br><strong class="limit">Dev</strong></th><td>QEMU and host models</td><td class="end">Uses each channel in its BIOS mode, native or compatible. PIO transfers with LBA28. Falls back to ISA channels without PCI IDE.</td></tr>
+<tr><th scope="row" class="row">Early SATA<br><strong class="limit">Dev</strong></th><td>Host models</td><td class="end">VIA VT6421A, SiI3112A, SiI3114, nForce3 and CK804. Requires an active link set up by firmware. PIO only, no RAID or hot swap.</td></tr>
+<tr class="alt"><th scope="row" class="row">ICH9 AHCI</th><td><strong class="ready">Q35 / QEMU</strong></td><td class="end">SATA disks and ATAPI optical media. BIOS still starts the CD. No NCQ or hot swap.</td></tr>
+<tr><th scope="row" class="row">VirtIO Block</th><td><strong class="ready">QEMU</strong></td><td class="end">Transitional PCI device with a legacy queue and 512-byte requests. Use <code>disable-modern=on</code>.</td></tr>
+<tr class="alt"><th scope="row" class="row">PCI SDHCI</th><td><strong class="ready">QEMU</strong></td><td class="end">SD v2 cards, 3.3 V, one data line and single-block PIO. No MMC, SDIO, UHS or DMA.</td></tr>
+<tr><th scope="row" class="row">UHCI / EHCI / xHCI</th><td><strong class="ready">QEMU</strong></td><td class="end">Connect directly at boot or during use. EHCI needs a companion for low or full speed.</td></tr>
+<tr class="alt"><th scope="row" class="row">OHCI and USB 1.1 hubs<br><strong class="limit">Dev</strong></th><td><strong class="ready">QEMU</strong></td><td class="end">UHCI and OHCI support one full-speed hub per controller, up to eight ports. Devices can reconnect. No nested hubs or hubs on EHCI or xHCI.</td></tr>
+<tr><th scope="row" class="row">USB storage</th><td><strong class="ready">QEMU</strong></td><td class="end">Up to four bulk-only (BOT) drives. 512- and 4096-byte sectors, or 2048 bytes read-only. No UAS. <strong class="limit">Dev</strong> adds recovery after stalled transfers.</td></tr>
+<tr class="alt"><th scope="row" class="row">PS/2 and USB HID</th><td><strong class="ready">QEMU</strong></td><td class="end">Boot protocol keyboards and mice, plus the QEMU absolute tablet. One interface per USB device.</td></tr>
+<tr id="laptops"><th scope="row" class="row">Laptop input<br><strong class="limit">Dev</strong></th><td>Host models</td><td class="end">Synaptics and ALPS v2 touchpads support tapping and scrolling. DualPoint retains stick input. Hold the TrackPoint middle button to scroll.</td></tr>
+<tr class="alt"><th scope="row" class="row">Laptop power<br><strong class="limit">Dev</strong></th><td>QEMU with simulated ACPI tables</td><td class="end">Battery status, lid switch, panel brightness and up to four thermal zones. Closing the lid dims the panel. Reopening restores brightness. No system suspend.</td></tr>
+<tr><th scope="row" class="row">APM 1.2<br><strong class="limit">Dev</strong></th><td>QEMU and host models</td><td class="end">Power status and shutdown requests on older BIOS systems without ACPI.</td></tr>
+</table>
+<p class="hint"><a href="desktop.html#disks">Mount or remove a drive &raquo;</a> &nbsp; &nbsp; <a href="desktop.html#settings">Adjust laptop power settings &raquo;</a></p>
+</div>
+<div class="block" id="network">
+<h2 id="extra"><a class="more" href="desktop.html#network">Network setup &raquo;</a>Ethernet &amp; Wi-Fi</h2>
+<table class="index" cellspacing="0" cellpadding="0">
+<tr><th scope="row">Intel e1000</th><td>82540EM and 82545EM in QEMU. <strong class="limit">Dev</strong> adds 82544GC in QEMU and host tests for the IBM 82540EP (1014:0549).</td></tr>
+<tr><th scope="row">PRO/100 &amp; e1000e</th><td><strong class="limit">Dev</strong> &nbsp; QEMU covers Intel PRO/100 (82557B, 82558A, 82559C/ER) and PCIe 82574L. The 82573L has host tests only.</td></tr>
+<tr><th scope="row">PCnet / RTL8139</th><td>AMD PCnet and Realtek RTL8139 support DHCP in QEMU.</td></tr>
+<tr><th scope="row">RTL8168 / 8169</th><td>Host tests cover descriptor rings. Some revisions need additional firmware or PHY setup to establish a link.</td></tr>
+<tr><th scope="row">3Com / VIA</th><td><strong class="limit">Dev</strong> &nbsp; Host models cover 3C900-TPO, 3C905-TX, 3C905B-TX, 3C905C-TX and VIA Rhine II / III (VT6102 and VT6105).</td></tr>
+<tr><th scope="row">Broadcom / nForce</th><td><strong class="limit">Dev</strong> &nbsp; Host models cover BCM4401-B0, nForce3 CK8S and CK804. Both nForce adapters require full duplex.</td></tr>
+<tr><th scope="row">USB Ethernet</th><td><strong class="limit">Dev</strong> &nbsp; Connect directly to xHCI. CDC ECM renews its DHCP lease on reconnect in QEMU. Host tests cover ASIX AX88772A (0b95:7720, rev 0001) and Realtek RTL8152B (0bda:8152, rev 2000, TCR1 4c10). No RNDIS or RTL8153.</td></tr>
+<tr><th scope="row">RTL8821CE Wi-Fi</th><td><strong class="limit">Experimental</strong> &nbsp; PCIe 10ec:c821. Tests use a simulated radio. A physical link remains unverified. <strong class="limit">Dev</strong> checks firmware size and digest before DMA.</td></tr>
+</table>
+<p class="hint">Ciel uses one adapter at a time. An active e1000 takes priority. A virtual machine can use Ethernet even when its host connects over Wi-Fi.</p>
+</div>
+<div class="block" id="audio">
+<h2><a class="more" href="desktop.html#audio">Music Player &raquo;</a>Audio</h2>
+<table class="index" cellspacing="0" cellpadding="0">
+<tr><th scope="row">Intel AC'97</th><td>Stereo PCM playback with QEMU's AC97 device (8086:2415).</td></tr>
+<tr><th scope="row">VIA AC'97</th><td><strong class="limit">Dev</strong> &nbsp; Host models cover 48 kHz stereo DMA on 1106:3058 and 1106:3059 (revisions 30, 50 and 60). No VT8233A.</td></tr>
+<tr><th scope="row">HD Audio</th><td>QEMU covers Intel ICH6 and ICH9 with one analog stereo output. No recording, jack switching or digital passthrough. <strong class="limit">Dev</strong> tests AMD/ATI and VMware with a simulated codec.</td></tr>
+<tr><th scope="row">AudioPCI</th><td>ES1370 playback in QEMU. VMware ES1371 stays disabled after VM stalls. <strong class="limit">Dev</strong> adds host tests for both ES1370 and ES1371.</td></tr>
+<tr><th scope="row">Sound Blaster 16</th><td><strong class="limit">Dev</strong> &nbsp; QEMU tested 8- and 16-bit ISA DMA. Requires an SB16 DSP 4.x at port 220h, IRQ 5 and DMA channels 1 and 5.</td></tr>
+<tr><th scope="row">USB Audio</th><td><strong class="limit">Dev</strong> &nbsp; UAC1 speakers on UHCI with synchronous 48 kHz, 16-bit stereo output. QEMU tested removal and reconnection. Reopen the player after reconnecting.</td></tr>
+</table>
+<p class="hint">Use <code>doremi</code> to test PCM output. The <code>beep</code> command uses the PC speaker instead.</p>
+</div>
+<div class="block" id="video">
+<h2><a class="more" href="{{ site.main_blob_url }}/docs/hardware.md#display-support">Driver notes &raquo;</a>Display adapters</h2>
+<p class="hint"><strong class="limit">Dev</strong> loads VirtIO GPU, SVGA II and VBVA as separate modules. BIOS VBE remains built in. The new VBVA module still needs a VirtualBox test.</p>
+<table class="matrix" cellspacing="0" cellpadding="0">
+<tr><th scope="col" style="width:24%">Adapter</th><th scope="col" style="width:31%">Rendering path</th><th scope="col" class="end">Test scope and fallback</th></tr>
+<tr><th scope="row" class="row">BIOS VBE / std</th><td>Firmware framebuffer or Bochs DISPI</td><td class="end">QEMU, 32- and 16-bit color. CPU uploads with a software cursor.</td></tr>
+<tr class="alt"><th scope="row" class="row">VirtIO VGA</th><td>DMA transfers, asynchronous flush and hardware cursor</td><td class="end">QEMU, 32-bit output with a linear framebuffer fallback.</td></tr>
+<tr><th scope="row" class="row">VirtIO GPU</th><td>Standalone PCI device without VGA</td><td class="end">Primary display only, fixed boot resolution. No framebuffer fallback on device loss.</td></tr>
+<tr class="alt"><th scope="row" class="row">VirGL</th><td>Window copies, resize blits and solid fills</td><td class="end">QEMU GTK with OpenGL. No OpenGL interface for applications.</td></tr>
+<tr><th scope="row" class="row">VMware SVGA II</th><td>FIFO copy, fill and cursor if offered</td><td class="end">QEMU emulation. Workstation results may differ.</td></tr>
+<tr class="alt"><th scope="row" class="row">VBoxVGA / VBoxSVGA</th><td>DISPI and optional VBVA updates</td><td class="end">VirtualBox 7.2.8. Reverts to DISPI when the host cannot accept updates.</td></tr>
+<tr><th scope="row" class="row">VMSVGA</th><td>SVGA II framebuffer tracking</td><td class="end">VirtualBox 7.2.8 uses write tracking instead of the QEMU FIFO path.</td></tr>
+<tr class="alt"><th scope="row" class="row">QXL</th><td>Primary VGA memory via DISPI</td><td class="end">QEMU with SPICE. No native QXL commands or secondary display.</td></tr>
+<tr><th scope="row" class="row">ATI Rage 128 Pro PF / Radeon RV100 QY<br><strong class="limit">Dev</strong></th><td>2D fills and overlapping copies in a 32-bit VBE mode</td><td class="end">QEMU and host models. Only 1002:5046 and 1002:5159, revision 00. No native mode changes, hardware cursor or 3D.</td></tr>
+<tr class="alt"><th scope="row" class="row">Intel GMA 950 / HD, other Radeon</th><td>BIOS VBE where available</td><td class="end">Use a firmware display mode or the text console.</td></tr>
+</table>
+<p class="hint">VirtualBox 7.2.8 on Linux reached 800 &times; 600 on all three controllers with legacy BIOS, IDE optical media, 8 MiB RAM, 16 MiB VRAM and 3D disabled.</p>
+</div>
+<div class="block" id="filesystems">
+<h2><a class="more" href="{{ release.blob_url }}/docs/guide.md#removable-media">Storage guide &raquo;</a>Filesystems and media</h2>
+<p class="hint">External volumes mount read-only by default. Disk Manager recognizes direct volumes, MBR, extended MBR and GPT. Back up data before enabling writes.</p>
+<table class="index" cellspacing="0" cellpadding="0">
+<tr><th scope="row">FAT16 / FAT32</th><td>Read, write and format. Suitable for sharing files with other systems.</td></tr>
+<tr><th scope="row">exFAT</th><td>512-byte sectors, one FAT and a contiguous allocation bitmap. No TexFAT.</td></tr>
+<tr><th scope="row">EXT2</th><td>Read, write and format. Also used for persistent user profiles.</td></tr>
+<tr><th scope="row">EXT4</th><td><strong class="limit">Limited writes and journal recovery.</strong> Use Ciel's supported layouts. Recover dirty Linux volumes on Linux.</td></tr>
+<tr><th scope="row">NTFS</th><td><strong class="limit">Experimental writes</strong> on Ciel-managed data volumes only. Windows-created volumes stay read-only.</td></tr>
+<tr><th scope="row">Data CD / DVD</th><td>Read-only ISO 9660, Joliet and UDF with one physical partition and 2048-byte blocks. No audio CD or DVD video playback.</td></tr>
+</table>
+</div>
+<div class="block" id="entropy">
+<h2>HTTPS, random sources and TPM</h2>
+<p class="hint">HTTPS needs a correct UTC clock and a secure source of randomness. Ciel checks the server name, certificate chain and dates. The live CD supports TLS 1.3 and 1.2.</p>
+<table class="index" cellspacing="0" cellpadding="0">
+<tr><th scope="row">RDSEED / RDRAND</th><td>CPU random sources when available. Neither is required to boot.</td></tr>
+<tr><th scope="row">VirtIO RNG</th><td>Transitional PCI device. The QEMU launcher adds it by default. Use a trusted hypervisor.</td></tr>
+<tr><th scope="row">TPM 2.0</th><td>FIFO and direct CRB interfaces for random data and optional key storage. Tested with a software TPM, not TPM 1.2.</td></tr>
+</table>
+</div>
+<div class="block" id="cpu">
+<h2><a class="more" href="{{ release.blob_url }}/docs/hardware.md#cpu-and-platform">CPU notes &raquo;</a>Processor and platform</h2>
+<table class="matrix" cellspacing="0" cellpadding="0">
+<tr><th scope="col" style="width:21%">Capability</th><th scope="col" style="width:29%">Purpose</th><th scope="col" class="end">Requirement or fallback</th></tr>
+<tr><th scope="row" class="row">CPUID</th><td>Detect CPU features</td><td class="end"><strong class="ready">Required</strong> during boot.</td></tr>
+<tr class="alt"><th scope="row" class="row">PSE</th><td>4 MiB memory pages</td><td class="end"><strong class="ready">Required</strong> during boot.</td></tr>
+<tr><th scope="row" class="row">x87</th><td>Floating point</td><td class="end"><strong class="ready">Required</strong>. Baseline state uses FNSAVE and FRSTOR.</td></tr>
+<tr class="alt"><th scope="row" class="row">FXSR + SSE</th><td>Save application state</td><td class="end">Falls back to the x87 state format.</td></tr>
+<tr><th scope="row" class="row">SSE2</th><td>Fill and copy pixel rows</td><td class="end">Uses scalar routines below 64 pixels or without SIMD state.</td></tr>
+<tr class="alt"><th scope="row" class="row">ERMS</th><td>Kernel copies and fills</td><td class="end">Used from 128 bytes. Smaller transfers use regular operations.</td></tr>
+<tr><th scope="row" class="row">XSAVE + AVX2</th><td>256-bit pixel rows</td><td class="end">Falls back to SSE2 or scalar routines on older CPUs.</td></tr>
+<tr class="alt"><th scope="row" class="row">AES-NI, PCLMULQDQ, SHA-NI</th><td>Accelerate AES, GHASH and SHA-224/256</td><td class="end">Optional. Software implementations remain available.</td></tr>
+<tr><th scope="row" class="row">TSC</th><td>Measure boot and I/O costs</td><td class="end">Cycle counts remain zero without TSC. PIT still keeps time.</td></tr>
+<tr class="alt"><th scope="row" class="row">MSR + PAT</th><td>Framebuffer write combining</td><td class="end">Also needs SSE, SSE2 and space for page tables. Default caching otherwise.</td></tr>
+<tr><th scope="row" class="row">Local APIC</th><td>Start secondary CPUs</td><td class="end">Single CPU with 8259 PIC when absent.</td></tr>
+<tr class="alt"><th scope="row" class="row">ACPI MADT</th><td>Locate processors and APIC</td><td class="end">Only the boot CPU starts without a usable table.</td></tr>
+<tr><th scope="row" class="row">PIT / LAPIC</th><td>Idle scheduling</td><td class="end">1 kHz when active. Up to 50 ms idle, capped at 4 ms for polled USB input.</td></tr>
+</table>
+<p class="hint">Up to three extra CPUs can help with image previews and wallpaper rendering. The desktop, applications and filesystem stay on the boot CPU.</p>
+</div>
+<div class="block" id="profiles">
+<h2><a class="more" href="{{ release.blob_url }}/README.md#memory-profiles">README &raquo;</a>Memory profiles</h2>
+<p class="hint">Cache sizes depend on free memory after drivers start, not the total installed RAM.</p>
+<table class="matrix" cellspacing="0" cellpadding="0">
+<tr><th scope="col" style="width:25%">Free RAM</th><th scope="col" style="width:18%">Profile</th><th scope="col" style="width:19%">Disk cache</th><th scope="col" class="end">Window cache</th></tr>
+<tr><th scope="row" class="row">Below 8 MiB</th><td>Compact</td><td>8 sectors</td><td class="end">Off</td></tr>
+<tr class="alt"><th scope="row" class="row">8 to under 24 MiB</th><td>Standard</td><td>32 sectors</td><td class="end">On demand</td></tr>
+<tr><th scope="row" class="row">24 MiB or more</th><td>Expanded</td><td>128 sectors</td><td class="end">On demand</td></tr>
+</table>
+<div class="inner"><h3 id="measurements">Free RAM in QEMU &ndash; development build</h3>
+<p class="last">These {{ dev.ram_measurements|length }} runs used the <a href="development.html#sizes">production ISO from main</a> with {{ dev.qemu_version }}, TCG and no writable disk. Ciel measured free RAM when the first shell started on 4 MiB and just after the 800 &times; 600 desktop started on 8 MiB.</p></div>
+<table class="matrix" cellspacing="0" cellpadding="0">
+<tr><th scope="col" style="width:12%">RAM</th><th scope="col" style="width:20%">CPU model</th><th scope="col">Devices and settings</th><th scope="col" class="end" style="width:16%">Free RAM</th></tr>
+{% for row in dev.ram_measurements -%}
+<tr{% if loop.index is even %} class="alt"{% endif %}><th scope="row" class="row">{{ row.ram }}</th><td>{{ row.cpu }}</td><td>{{ row.devices }}</td><td class="end">{{ row.free_kib }} KiB</td></tr>
+{% endfor -%}
+</table>
+<p class="hint">Adding e1000 and AC'97 used {{ dev.nic_audio_cost_kib }} KiB in both Pentium runs. Before graphics started, the 8 MiB guest with both devices had {{ dev.pre_gfx_free_kib }} KiB free, up <strong class="ready">{{ dev.pre_gfx_gain_kib }} KiB</strong> from {{ dev.pre_gfx_before_kib }} KiB before the driver changes. <a href="development.html#testing">Repeat the tests &raquo;</a></p>
+</div>
+<div class="block" id="launcher">
+<h2>QEMU launcher options</h2>
+<p class="hint">These settings apply to <code>make run</code> in the source tree. For example, <code>make run MEM=8 CPUS=2 VGA=virtio</code>.</p><table class="index" cellspacing="0" cellpadding="0">
+<tr><th scope="row">ACCEL=auto</th><td>Try KVM when available and fall back to emulation. Otherwise use the QEMU defaults.</td></tr>
+<tr><th scope="row">ACCEL=kvm</th><td>Require KVM and expose the host CPU.</td></tr>
+<tr><th scope="row">ACCEL=tcg</th><td>Force software emulation.</td></tr>
+<tr><th scope="row">CPUS=1</th><td>One virtual CPU by default. Check the boot log for the number online.</td></tr>
+<tr><th scope="row">VGA unset</th><td>Prefer VirtIO VGA for local windows when available. Use standard VGA for headless and VNC runs.</td></tr>
+</table>
+
+</div>
+<div class="block" id="checks">
+<h2>Check an active driver</h2>
+<div class="inner"><p>Open <b>Task Manager &gt; Devices</b> for PCI devices and their drivers. Switch to <b>Graphics</b> to inspect the renderer and cursor.</p>
+<p>After <code>make run</code>, open <code>build/ciel-serial.log</code>. On a development build, compare the ID and revision in <code>[pci ]</code> with the <a href="{{ site.main_blob_url }}/docs/hardware-catalog.md">hardware catalog</a>. Check <code>[mod ]</code> for modules that loaded or failed. The catalog lists built-in drivers, modules, DMA reservations, tests, limits and commits.</p>
+<p>If boot stops at the diagnostic console, check <code>[disk]</code> and <code>[root]</code>. Use <code>retry</code> to restart the shell on a mounted system volume. If the CD is missing or attached twice, leave one copy attached and run <code>reboot</code>.</p>
+<p><a href="{{ release.blob_url }}/docs/hardware.md#verification">Verification commands</a> &nbsp; &middot; &nbsp; <a href="{{ release.blob_url }}/docs/live.md#virtualbox">VirtualBox notes</a> &nbsp; &middot; &nbsp; <a href="{{ release.blob_url }}/docs/live.md#vmware-workstation">Workstation notes</a></p><a href="#requirements">Back to system requirements &raquo;</a></div>
+</div>
+{% endblock %}

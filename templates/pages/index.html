@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% set nav_active = "home" %}
+{% set sidebar_blocks = ["requirements", "site_button"] %}
+{% block title %}Home{% endblock %}
+{% block content %}<div class="block">
+<h2>Welcome to Ciel</h2>
+<div class="inner"><table width="100%" cellspacing="0" cellpadding="0"><tr><td id="intro">
+<p>Ciel is a desktop operating system built from scratch for 32-bit x86 PCs. It has its own boot loader, kernel and window manager.</p>
+<p>Boot the live CD to browse the web, read a PDF, draw in Brush or play music. You can also start straight in the text console.</p>
+<p>Try it in QEMU without a hard disk. The live session keeps your changes in RAM.</p>
+<a href="desktop.html#storage">How do I keep my files? &raquo;</a></td>
+<td class="shot"><a href="{{ screenshots.desktop_full }}"><img src="{{ screenshots.desktop_thumb }}" width="272" height="204" alt="{{ screenshots.desktop_alt }}"><br>Ciel {{ screenshots.desktop_version }} &nbsp; &middot; &nbsp; 800 &times; 600 on 8 MiB &nbsp; &middot; &nbsp; Full size</a></td></tr></table></div>
+</div>
+
+<div class="postcard">
+<table width="100%" cellpadding="0" cellspacing="0"><tr>
+<td class="courier"><a href="download.html" title="Get Ciel {{ release.version }}"><img src="img/ciel-tan.png" width="184" height="184" alt="Ciel-tan with the live CD"></a></td>
+<td class="actions">
+<div class="get"><a href="download.html"><img src="img/down.png" width="32" height="32" alt="">Get Ciel {{ release.version }}</a>
+<div>Live CD &nbsp;&middot;&nbsp; 32-bit x86 &nbsp;&middot;&nbsp; {{ release.iso_size_mib }}</div></div>
+<div class="first"><a href="desktop.html#qemu"><img src="img/terminal.png" width="32" height="32" alt="">First boot in QEMU</a>
+<div>Setup instructions and desktop shortcuts</div></div>
+</td></tr></table></div>
+<div class="block">
+<h2><a class="more" href="{{ site.releases_url }}">Releases &raquo;</a>What's new</h2>
+<div class="post"><span class="date">Development</span><strong><a href="hardware.html#devices">New drivers for older PCs and laptops</a></strong><p>Source builds add OHCI, USB 1.1 hubs, early SATA controllers, <a href="hardware.html#network">PCI and USB Ethernet</a>, <a href="hardware.html#audio">SB16 and USB audio</a> and <a href="hardware.html#video">ATI 2D acceleration</a>. Check the <a href="hardware.html#laptops">laptop table</a> for touchpads, battery and brightness controls.</p></div>
+<div class="post"><span class="date">QEMU tests</span><strong><a href="hardware.html#measurements">How much RAM is left on an 8 MiB PC?</a></strong><p>The development desktop started with {{ dev.free_ram_8m_bare_kib }} KiB free on a virtual Pentium, or {{ dev.free_ram_8m_nic_audio_kib }} KiB with e1000 Ethernet and AC'97 audio. Compare all {{ dev.ram_measurements|length }} configurations and <a href="development.html#testing">run the tests</a>.</p></div>
+<div class="post"><span class="date">{{ release.date }}</span><strong><a href="download.html">Ciel {{ release.version }} live CD</a></strong><p>Browse with <a href="desktop.html#browser">Surftable</a>, drag files into <a href="desktop.html#archiver">Archiver</a> or open a PDF, DOCX or ODT in <a href="desktop.html#documents">Document Viewer</a>. The CD also includes Brush, ten games and a customizable system tray.</p></div>
+</div>
+<div class="block">
+<h2><a class="more" href="desktop.html">User guide &raquo;</a>Things to try</h2>
+<table class="feature" cellspacing="0" cellpadding="0">
+<tr><td class="symbol"><a href="desktop.html#network"><img src="img/terminal.png" width="32" height="32" alt=""></a></td><td><strong><a href="desktop.html#network">Get online from Terminal</a></strong>Check your address, look up a host and fetch a page with curl.</td></tr>
+<tr><td class="symbol"><a href="desktop.html#audio"><img src="img/audio.png" width="32" height="32" alt=""></a></td><td><strong><a href="desktop.html#audio">Play the sample track</a></strong>Try the mini player, then open a playlist from a USB drive.</td></tr>
+<tr><td class="symbol"><a href="hardware.html#checks"><img src="img/taskmgr.png" width="32" height="32" alt=""></a></td><td><strong><a href="hardware.html#checks">Check your drivers</a></strong>Press Ctrl+Shift+Esc and open Devices to see which driver handles each PCI device.</td></tr>
+<tr><td class="symbol"><a href="development.html#sdk"><img src="img/editor.png" width="32" height="32" alt="Write a Ciel application"></a></td><td><strong><a href="development.html#sdk">Write a Ciel application</a></strong>Compile the SDK example and learn how a program gets into the start menu.</td></tr>
+</table>
+
+</div>
+{% endblock %}

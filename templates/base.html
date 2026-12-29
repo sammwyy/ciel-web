@@ -1,0 +1,40 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<title>{{ site.name }} - {% block title %}{% endblock %}</title>
+<link rel="stylesheet" type="text/css" href="style.css"></head>
+<body>
+<div id="sky"><h1><a href="index.html">{{ site.name }}</a></h1></div>
+<div id="bar"><table align="center" width="780" cellspacing="0" cellpadding="0"><tr>
+{% for item in nav -%}
+<td><a{% if nav_active|default('') == item.id %} class="here"{% endif %} href="{{ item.href }}">{{ item.label }}</a></td>
+{% endfor -%}
+</tr></table></div>
+<table class="sheet" width="780" align="center" cellspacing="0" cellpadding="0">
+<tr><td id="links" width="170">{% if toc|default([]) %}<div class="block">
+<h2>On this page</h2>
+<ul class="toc">{% for id, label in toc %}<li><a href="#{{ id }}">&raquo;&nbsp; {{ label }}</a></li>{% if not loop.last %}
+{% endif %}{% endfor %}</ul>
+</div>
+{% endif %}<div class="block">
+<h2>Project</h2>
+<ul class="toc">{% for item in project_links %}<li><a href="{{ item.href }}">&raquo;&nbsp; {{ item.label }}</a></li>{% if not loop.last %}
+{% endif %}{% endfor %}</ul>
+</div>
+{% for name in sidebar_blocks|default([]) -%}
+{% if name == 'requirements' %}<div class="block">
+<h2>System requirements</h2>
+<p><img src="img/chip.png" width="32" height="32" alt=""><strong>32-bit x86</strong></p><p>CPUID, x87 and PSE<br>Legacy BIOS CD boot</p><p><b>RAM in QEMU</b><br>4 MiB for text mode<br>8 MiB for the desktop</p><p><a href="hardware.html">Hardware tables &raquo;</a></p>
+</div>
+{% elif name == 'live_cd' %}<div class="block">
+<h2>Live CD</h2>
+<p><img src="img/computer.png" width="32" height="32" alt=""><strong>Ciel {{ release.version }}</strong></p><p><a href="download.html">Get the ISO &raquo;</a></p>
+</div>
+{% elif name == 'site_button' %}<div class="block">
+<h2>Site button</h2>
+<p class="label"><a href="img/link.gif"><img src="img/link.gif" width="88" height="31" alt="Ciel x86 OS"></a></p><p class="small">Link to Ciel with this 88 &times; 31 button.</p>
+</div>
+{% endif %}{% endfor %}{% block sidebar_extra %}{% endblock %}</td>
+<td id="content">{% block content %}{% endblock %}</td></tr>
+<tr><td colspan="2" id="footer"><span><a href="#sky">Back to top &raquo;</a></span>
+{{ site.name }} &nbsp; &middot; &nbsp; A project by <a href="{{ site.author_url }}">{{ site.author }}</a> &nbsp; &middot; &nbsp; <a href="img/credits.txt">Icon credits</a></td></tr>
+</table></body></html>
