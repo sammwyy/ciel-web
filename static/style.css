@@ -47,7 +47,7 @@ h3 img {margin-right:7px}
 #footer span {float:right}
 #footer a {color:#214e81}
 pre,code {font:13px/18px 'Courier New',monospace;color:#103e69}
-pre {padding:7px 8px;border:1px solid #b7cadb;background:#eff6fc;margin:9px 0}
+pre {padding:7px 8px;border:1px solid #b7cadb;background:#eff6fc;margin:9px 0;overflow:auto}
 ol,ul {margin:6px 0;padding-left:20px}
 li {margin:0;padding:2px 0}
 .note {font-size:12px;line-height:16px;color:#475f7e}

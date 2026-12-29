@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% set sidebar_blocks = ["live_cd"] %}
+{% set toc = [
+  ("news", "Latest news"),
+  ("changelog", "Ciel " ~ release.version ~ " changelog"),
+  ("commits", "Recent commits"),
+] %}
+{% block title %}News &amp; Changelog{% endblock %}
+{% block content %}<div class="block" id="news">
+<h2><a class="more" href="feed.xml">RSS feed &raquo;</a>News</h2>
+{% for post in news -%}
+<div class="post" id="{{ post.slug }}"><span class="date">{{ post.label }}</span><strong><a href="{{ post.href }}">{{ post.title }}</a></strong>{{ post.body_html }}</div>
+{% endfor -%}
+</div>
+<div class="block" id="changelog">
+<h2><a class="more" href="{{ release.tag_url }}">GitHub release &raquo;</a>Ciel {{ release.version }} changelog</h2>
+<div class="inner"><p>Released <b>{{ release.date }}</b> &nbsp; &middot; &nbsp; <a href="download.html">{{ release.iso_filename }}</a> ({{ release.iso_size_mib }}){% if changelog.prev_tag and changelog.compare_url %} &nbsp; &middot; &nbsp; <a href="{{ changelog.compare_url }}">{% if changelog.release_commits %}{{ changelog.release_commits }} commits{% else %}Full diff{% endif %} since {{ changelog.prev_tag }} &raquo;</a>{% endif %}</p>
+{% if release.notes_html %}{{ release.notes_html }}{% else %}<p class="last">Release notes were not fetched during this build. Read them on <a href="{{ release.tag_url }}">GitHub Releases &raquo;</a></p>{% endif %}</div>
+</div>
+<div class="block" id="commits">
+<h2><a class="more" href="{{ site.commits_url }}">All commits &raquo;</a>Recent commits on main</h2>
+{% if changelog.commits -%}
+{% if changelog.mode == "since_tag" -%}
+<p class="hint">{{ changelog.ahead_by }} commit{% if changelog.ahead_by != 1 %}s{% endif %} on main since {{ release.tag }}{% if changelog.ahead_by > changelog.commits|length %} (showing the latest {{ changelog.commits|length }}){% endif %}.</p>
+{% else -%}
+<p class="hint">Latest {{ changelog.commits|length }} commits on main.</p>
+{% endif -%}
+<table class="matrix" cellspacing="0" cellpadding="0">
+<tr><th scope="col" style="width:16%">Date</th><th scope="col" style="width:13%">Commit</th><th scope="col" class="end">Message</th></tr>
+{% for row in changelog.commits -%}
+<tr{% if loop.index is even %} class="alt"{% endif %}><th scope="row" class="row">{{ row.date }}</th><td><a href="{{ row.url }}"><code>{{ row.sha }}</code></a></td><td class="end">{{ row.subject }}</td></tr>
+{% endfor -%}
+</table>
+{% else -%}
+<div class="inner"><p class="last">Commit history was not fetched during this build. Browse recent commits on <a href="{{ site.commits_url }}">GitHub &raquo;</a></p></div>
+{% endif -%}
+</div>
+{% endblock %}

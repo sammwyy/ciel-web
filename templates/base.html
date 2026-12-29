@@ -1,7 +1,8 @@
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
 <html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <title>{{ site.name }} - {% block title %}{% endblock %}</title>
-<link rel="stylesheet" type="text/css" href="style.css"></head>
+<link rel="stylesheet" type="text/css" href="style.css">
+<link rel="alternate" type="application/rss+xml" title="{{ site.name }} - News" href="feed.xml"></head>
 <body>
 <div id="sky"><h1><a href="index.html">{{ site.name }}</a></h1></div>
 <div id="bar"><table align="center" width="780" cellspacing="0" cellpadding="0"><tr>
@@ -36,5 +37,5 @@
 {% endif %}{% endfor %}{% block sidebar_extra %}{% endblock %}</td>
 <td id="content">{% block content %}{% endblock %}</td></tr>
 <tr><td colspan="2" id="footer"><span><a href="#sky">Back to top &raquo;</a></span>
-{{ site.name }} &nbsp; &middot; &nbsp; A project by <a href="{{ site.author_url }}">{{ site.author }}</a> &nbsp; &middot; &nbsp; <a href="img/credits.txt">Icon credits</a></td></tr>
+{{ site.name }} &nbsp; &middot; &nbsp; A project by <a href="{{ site.author_url }}">{{ site.author }}</a> &nbsp; &middot; &nbsp; <a href="feed.xml">RSS</a> &nbsp; &middot; &nbsp; <a href="img/credits.txt">Icon credits</a></td></tr>
 </table></body></html>

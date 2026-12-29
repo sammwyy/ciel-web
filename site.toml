@@ -1,12 +1,12 @@
 [site]
 name = "Ciel Operating System"
+url = "https://ciel.sammwy.com"
 repo = "https://github.com/sammwyy/ciel"
 author = "sammwy"
 author_url = "https://sammwy.com/"
 
 [release]
 version = "1.2.0"
-tag = "v1.2.0"
 date = "29 Dec 2026"
 iso_filename = "ciel-1.2.0.iso"
 iso_size_mib = "5.35 MiB"

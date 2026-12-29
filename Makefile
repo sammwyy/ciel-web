@@ -1,10 +1,13 @@
 PYTHON ?= python3
 PORT ?= 8000
 
-.PHONY: build check serve clean
+.PHONY: build build-offline check serve clean
 
 build:
 	$(PYTHON) build.py
+
+build-offline:
+	$(PYTHON) build.py --offline
 
 check: build
 	$(PYTHON) build.py --check

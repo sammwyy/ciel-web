@@ -22,10 +22,10 @@
 <div>Setup instructions and desktop shortcuts</div></div>
 </td></tr></table></div>
 <div class="block">
-<h2><a class="more" href="{{ site.releases_url }}">Releases &raquo;</a>What's new</h2>
-<div class="post"><span class="date">Development</span><strong><a href="hardware.html#devices">New drivers for older PCs and laptops</a></strong><p>Source builds add OHCI, USB 1.1 hubs, early SATA controllers, <a href="hardware.html#network">PCI and USB Ethernet</a>, <a href="hardware.html#audio">SB16 and USB audio</a> and <a href="hardware.html#video">ATI 2D acceleration</a>. Check the <a href="hardware.html#laptops">laptop table</a> for touchpads, battery and brightness controls.</p></div>
-<div class="post"><span class="date">QEMU tests</span><strong><a href="hardware.html#measurements">How much RAM is left on an 8 MiB PC?</a></strong><p>The development desktop started with {{ dev.free_ram_8m_bare_kib }} KiB free on a virtual Pentium, or {{ dev.free_ram_8m_nic_audio_kib }} KiB with e1000 Ethernet and AC'97 audio. Compare all {{ dev.ram_measurements|length }} configurations and <a href="development.html#testing">run the tests</a>.</p></div>
-<div class="post"><span class="date">{{ release.date }}</span><strong><a href="download.html">Ciel {{ release.version }} live CD</a></strong><p>Browse with <a href="desktop.html#browser">Surftable</a>, drag files into <a href="desktop.html#archiver">Archiver</a> or open a PDF, DOCX or ODT in <a href="desktop.html#documents">Document Viewer</a>. The CD also includes Brush, ten games and a customizable system tray.</p></div>
+<h2><a class="more" href="news.html">All news &raquo;</a>What's new</h2>
+{% for post in latest_news -%}
+<div class="post"><span class="date">{{ post.label }}</span><strong><a href="{{ post.href }}">{{ post.title }}</a></strong>{{ post.summary_html }}</div>
+{% endfor -%}
 </div>
 <div class="block">
 <h2><a class="more" href="desktop.html">User guide &raquo;</a>Things to try</h2>
