@@ -24,7 +24,7 @@
 {% for name in sidebar_blocks|default([]) -%}
 {% if name == 'requirements' %}<div class="block">
 <h2>System requirements</h2>
-<p><img src="img/chip.png" width="32" height="32" alt=""><strong>32-bit x86</strong></p><p>CPUID, x87 and PSE<br>Legacy BIOS CD boot</p><p><b>RAM in QEMU</b><br>4 MiB for text mode<br>8 MiB for the desktop</p><p><a href="hardware.html">Hardware tables &raquo;</a></p>
+<p><img src="img/chip.png" width="32" height="32" alt=""><strong>32-bit x86</strong></p><p>CPUID, x87 and PSE<br>BIOS or x64 UEFI</p><p><b>BIOS RAM in QEMU</b><br>4 MiB for text mode<br>8 MiB for the desktop</p><p><a href="hardware.html">Hardware tables &raquo;</a></p>
 </div>
 {% elif name == 'live_cd' %}<div class="block">
 <h2>Live CD</h2>

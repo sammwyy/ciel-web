@@ -6,12 +6,12 @@ author = "sammwy"
 author_url = "https://sammwy.com/"
 
 [release]
-version = "1.2.0"
-date = "29 Dec 2026"
-iso_filename = "ciel-1.2.0.iso"
-iso_size_mib = "5.35 MiB"
-iso_bytes = 5611520
-iso_sha256 = "660954e4d8a3b0c1f89cde3a39631d5d5d9351add15ff6fccb7a97ef6c3fb960"
+version = "1.3.0"
+date = "30 Dec 2026"
+iso_filename = "ciel-1.3.0.iso"
+iso_size_mib = "8.60 MiB"
+iso_bytes = 9015296
+iso_sha256 = "2c959e9127fc5787f16b57b3a6182515c820d4897211fe42b0ec2f4b43ebe899"
 
 [screenshots]
 desktop_version = "1.2.0"

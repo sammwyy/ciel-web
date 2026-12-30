@@ -12,7 +12,7 @@
 {% block title %}Development{% endblock %}
 {% block content %}<div class="block" id="build">
 <h2>Build Ciel on Linux</h2>
-<div class="inner"><p>Use the <a href="{{ release.source_zip_url }}">Ciel {{ release.version }} source ZIP</a> for the live CD release or <a href="{{ site.main_zip_url }}">main</a> for the <a href="hardware.html#devices">new drivers</a> and laptop power management. Unpack the archive and open a terminal at its root.</p><p>Install GNU Make, GCC with 32-bit libgcc, Binutils, NASM, Python 3.11 or newer, xorriso and QEMU for x86. See the <a href="{{ release.blob_url }}/docs/guide.md#boot">Fedora package list</a>.</p><pre>make -j"$(nproc)"
+<div class="inner"><p>Use the <a href="{{ release.source_zip_url }}">Ciel {{ release.version }} source ZIP</a> or the latest <a href="{{ site.main_zip_url }}">main</a>. Unpack the archive and open a terminal at its root.</p><p>Install GNU Make, GCC with 32-bit libgcc, Clang, Binutils with i386pep support, NASM, Python 3.11 or newer, xorriso and QEMU for x86. See the <a href="{{ release.blob_url }}/docs/guide.md#boot">Fedora package list</a>.</p><pre>make -j"$(nproc)"
 qemu-system-i386 -m 16 -vga std -boot d -cdrom build/ciel.iso</pre>
 <p>The normal build writes <code>build/ciel.iso</code>. For audio, networking and VirtIO RNG, use <code>make run MEM=8</code>. The launcher's USB image needs qemu-img and dosfstools.</p>
 <p>For downloads larger than RAM, install e2fsprogs and run <code>make run DATA=disk</code>. Save to your home directory. QEMU discards the 128 MiB EXT2 disk on exit. Use <code>DATA=ram</code> for a RAM-only home.</p>
