@@ -15,7 +15,8 @@
 <table class="package" cellspacing="0" cellpadding="0">
 <tr><td class="symbol"><a href="{{ release.iso_url }}"><img src="img/down.png" width="32" height="32" alt="Download ISO"></a></td><td><a href="{{ release.iso_url }}">Download {{ release.iso_filename }}</a><div class="note">Prebuilt ISO &nbsp; &middot; &nbsp; 32-bit x86 &nbsp; &middot; &nbsp; {{ release.iso_size_mib }} &nbsp; &middot; &nbsp; GitHub Releases</div></td></tr></table>
 <!-- Additional download sources for this exact ISO can go here. Use a regular link for each mirror or .torrent file. Update size, version and checksum together when the release changes. -->
-<div class="inner"><p>Use <b>BIOS or x64 UEFI</b> with Secure Boot off. Attach the ISO as a virtual CD, burn it to disc or write it as a raw image to a spare USB stick. <b>Writing the image erases the stick.</b></p>
+<div class="inner">{% if release.version == "1.3.0" %}<p><b>Corrected installer:</b> Already downloaded 1.3.0? <a href="#verify">Check the SHA-256</a> and download the ISO again if it differs. The filename has not changed.</p>{% endif %}
+<p>Use <b>BIOS or x64 UEFI</b> with Secure Boot off. Attach the ISO as a virtual CD, burn it to disc or write it as a raw image to a spare USB stick. <b>Writing the image erases the stick.</b></p>
 <p class="last">Released {{ release.date }} &nbsp; &middot; &nbsp; <a href="{{ release.tag_url }}">Release notes</a> &nbsp; &middot; &nbsp; <a href="hardware.html">System requirements</a></p></div>
 </td><td class="courier"><img src="img/ciel-tan.png" width="184" height="184" alt="Ciel-tan with the live CD"></td></tr></table>
 </div>

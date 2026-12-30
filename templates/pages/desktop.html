@@ -47,6 +47,7 @@
 <h3 id="images">Image Viewer and Brush</h3><p>Run <code>view</code> or open a BMP, PNG, JPEG or WebP file with Ctrl+O. Use the wheel to zoom and the arrow keys to browse the folder. Ctrl+E opens the original in Brush, even if the viewer shows a reduced preview. Save your drawing as PNG or WebP.</p>
 <h3 id="audio">Music Player</h3><p>Run <code>play</code> to start the player. Space pauses playback, R restarts it and Ctrl+M switches to the mini player. Open WAV, MP3, Ogg Vorbis or FLAC tracks, or load a local M3U, M3U8 or PLS playlist. If playback is silent, check your <a href="hardware.html#audio">audio device</a> and run <code>doremi</code> in Terminal to test output.</p>
 <h3 id="settings">Settings</h3><p>Press Win+I and open <b>Appearance</b>. Choose Sky, Pine, Sand or Lavanda, then click Apply. The wallpaper follows the theme by default. Choose a solid color, gradient or picture to keep it independent. Open <b>Taskbar</b> to show or hide tray icons.</p>
+<p>Open <b>Settings &gt; Display &gt; Screen</b> for 16:9 resolutions. On supported virtual machines, choose <b>Automatic (fit VM window)</b> to follow the window size. Enable Auto-resize Guest Display in VirtualBox or Autofit Guest in VMware.</p>
 <p>Open <b>Settings &gt; Display &gt; Power</b> or run <code>settings power</code> to choose a power plan or set the screen saver and display sleep timers. On <a href="hardware.html#laptops">supported laptops</a>, click the battery icon to check charge, adjust brightness or see the highest reported temperature.</p>
 <p class="last">Start also includes Calculator, Find, <a href="#disks">Disk Manager</a>, System Information, Task Manager and About Ciel.</p></div>
 </div>
@@ -68,7 +69,8 @@ wget -O ~/downloads/example.html https://example.com/</pre>
 <div class="block" id="storage">
 <h2>Keep your files</h2>
 <div class="inner"><p>The live session loses changes at reboot. To keep files, boot the live image and open <b>Installer</b>. Back up your files first. <b>Installation erases the selected disk.</b></p>
-<p>Choose a separate drive, firmware and filesystem. Use MBR or GPT for BIOS, or GPT for x64 UEFI. Verify the target before confirming. After installation, remove the live medium and boot the disk. Choose a keyboard layout and create your administrator with a password of 4 to 127 printable ASCII characters. The live login is not copied.</p>
+<p>Choose a separate drive, firmware and filesystem. Use MBR or GPT for BIOS, or GPT for x64 UEFI. You can leave Disk Manager open and select a mounted drive. Check the device name before confirming. Installer verifies the live image, then syncs and unmounts the selected drive&rsquo;s volumes. If a file is in use, close it and retry.</p>
+<p>After installation, remove the live medium and boot the disk. Choose a keyboard layout and create your administrator with a password of 4 to 127 printable ASCII characters. The live login is not copied.</p>
 <p>To upgrade, boot a newer live image and open <b>Updater</b>. It replaces the system and built-in apps without formatting your files. If interrupted, retry from the live image. <a href="{{ release.blob_url }}/docs/guide.md#install-and-update-ciel">Installation guide &raquo;</a></p>
 <p>Alternatively, keep booting from the live CD and attach a separate EXT2 or journaled EXT4 profile. Neither method encrypts the disk.</p>
 <a href="{{ release.blob_url }}/docs/guide.md#create-an-account-volume">Create a persistent profile &raquo;</a></div>

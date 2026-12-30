@@ -9,9 +9,9 @@ author_url = "https://sammwy.com/"
 version = "1.3.0"
 date = "30 Dec 2026"
 iso_filename = "ciel-1.3.0.iso"
-iso_size_mib = "8.60 MiB"
-iso_bytes = 9015296
-iso_sha256 = "2c959e9127fc5787f16b57b3a6182515c820d4897211fe42b0ec2f4b43ebe899"
+iso_size_mib = "8.61 MiB"
+iso_bytes = 9025536
+iso_sha256 = "7eb3210103d99fc82c5d7ad28344ee01a174020c8534e1be29871d2a43ae0d0c"
 
 [screenshots]
 desktop_version = "1.2.0"

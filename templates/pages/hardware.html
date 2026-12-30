@@ -89,21 +89,21 @@
 </div>
 <div class="block" id="video">
 <h2><a class="more" href="{{ site.main_blob_url }}/docs/hardware.md#display-support">Driver notes &raquo;</a>Display adapters</h2>
-<p class="hint">Ciel loads VirtIO GPU, SVGA II and VBVA as separate modules. BIOS VBE remains built in. The new VBVA module still needs a VirtualBox test.</p>
+<p class="hint">Ciel loads VirtIO GPU, SVGA II and VBVA as separate modules. BIOS VBE remains built in. Available 16:9 modes depend on the adapter, RAM and VRAM.</p>
 <table class="matrix" cellspacing="0" cellpadding="0">
 <tr><th scope="col" style="width:24%">Adapter</th><th scope="col" style="width:31%">Rendering path</th><th scope="col" class="end">Test scope and fallback</th></tr>
 <tr><th scope="row" class="row">BIOS VBE / std</th><td>Firmware framebuffer or Bochs DISPI</td><td class="end">QEMU, 32- and 16-bit color. CPU uploads with a software cursor.</td></tr>
 <tr class="alt"><th scope="row" class="row">VirtIO VGA</th><td>DMA transfers, asynchronous flush and hardware cursor</td><td class="end">QEMU, 32-bit output with a linear framebuffer fallback.</td></tr>
 <tr><th scope="row" class="row">VirtIO GPU</th><td>Standalone PCI device without VGA</td><td class="end">Primary display only, fixed boot resolution. No framebuffer fallback on device loss.</td></tr>
 <tr class="alt"><th scope="row" class="row">VirGL</th><td>Window copies, resize blits and solid fills</td><td class="end">QEMU GTK with OpenGL. No OpenGL interface for applications.</td></tr>
-<tr><th scope="row" class="row">VMware SVGA II</th><td>FIFO copy, fill and cursor if offered</td><td class="end">QEMU emulation. Workstation results may differ.</td></tr>
+<tr><th scope="row" class="row">VMware SVGA II</th><td>FIFO copy, fill and cursor if offered; GuestRPC resize requests</td><td class="end">QEMU video and simulated GuestRPC tests. Workstation not verified.</td></tr>
 <tr class="alt"><th scope="row" class="row">VBoxVGA / VBoxSVGA</th><td>DISPI and optional VBVA updates</td><td class="end">VirtualBox 7.2.8. Reverts to DISPI when the host cannot accept updates.</td></tr>
 <tr><th scope="row" class="row">VMSVGA</th><td>SVGA II framebuffer tracking</td><td class="end">VirtualBox 7.2.8 uses write tracking instead of the QEMU FIFO path.</td></tr>
 <tr class="alt"><th scope="row" class="row">QXL</th><td>Primary VGA memory via DISPI</td><td class="end">QEMU with SPICE. No native QXL commands or secondary display.</td></tr>
 <tr><th scope="row" class="row">ATI Rage 128 Pro PF / Radeon RV100 QY</th><td>2D fills and overlapping copies in a 32-bit VBE mode</td><td class="end">QEMU and host models. Only 1002:5046 and 1002:5159, revision 00. No native mode changes, hardware cursor or 3D.</td></tr>
 <tr class="alt"><th scope="row" class="row">Intel GMA 950 / HD, other Radeon</th><td>BIOS VBE where available</td><td class="end">Use a firmware display mode or the text console.</td></tr>
 </table>
-<p class="hint">VirtualBox 7.2.8 on Linux reached 800 &times; 600 on all three controllers with legacy BIOS, IDE optical media, 8 MiB RAM, 16 MiB VRAM and 3D disabled.</p>
+<p class="hint">All three VirtualBox controllers followed host window sizes in VirtualBox 7.2.8 on Linux. Tested at 753 &times; 509 with 8 MiB RAM and 1173 &times; 731 and 1600 &times; 900 with 32 MiB RAM, using 16 MiB VRAM and 3D disabled.</p>
 </div>
 <div class="block" id="filesystems">
 <h2><a class="more" href="{{ release.blob_url }}/docs/guide.md#removable-media">Storage guide &raquo;</a>Filesystems and media</h2>
