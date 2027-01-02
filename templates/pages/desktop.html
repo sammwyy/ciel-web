@@ -27,7 +27,7 @@
 <div class="block" id="keys">
 <h2>Desktop shortcuts</h2>
 <table class="index" cellspacing="0" cellpadding="0">
-<tr><th scope="row">Ctrl+Shift+Esc</th><td>Open Task Manager to view processes, CPU and memory use.</td></tr>
+<tr><th scope="row">Ctrl+Shift+Esc</th><td>Open Task Manager to view applications, process trees, per-core CPU, memory map, I/O and GPU usage.</td></tr>
 <tr><th scope="row">Win+D</th><td>Show the desktop or restore windows.</td></tr>
 <tr><th scope="row">Win+F / Win+R</th><td>Find an app or document, or open Run. Tab completes suggestions in Run.</td></tr>
 <tr><th scope="row">Alt+Tab / Alt+F4</th><td>Switch windows or close the focused window.</td></tr>
@@ -40,16 +40,16 @@
 <h2><a class="more" href="{{ screenshots.desktop_full }}">Desktop screenshot &raquo;</a>Applications in {{ release.version }}</h2>
 <table class="apps" cellspacing="0" cellpadding="0">
 <tr><td><a href="#files"><img src="img/files.png" width="32" height="32" alt=""><br>Files</a><br><code>Win+E</code></td><td><a href="#terminal"><img src="img/terminal.png" width="32" height="32" alt=""><br>Terminal</a><br><code>Win+T</code></td><td><a href="#editor"><img src="img/editor.png" width="32" height="32" alt=""><br>Text Editor</a><br><code>edit</code></td><td><a href="#images"><img src="img/images.png" width="32" height="32" alt=""><br>Image Viewer</a><br><code>view</code></td><td><a href="#audio"><img src="img/audio.png" width="32" height="32" alt=""><br>Music Player</a><br><code>play</code></td><td><a href="#settings"><img src="img/settings.png" width="32" height="32" alt=""><br>Settings</a><br><code>Win+I</code></td></tr></table>
-<div class="inner"><h3 id="files">Files</h3><p>Press Ctrl+L to enter a path or Ctrl+F to filter the current folder. Ctrl+H shows hidden files and F2 renames the selection. Right-click a file, folder or app and choose <b>Create desktop link</b> to put a shortcut on the desktop.</p>
-<h3 id="terminal">Terminal</h3><p>Type <code>help</code> to list commands. Tab completes names, Ctrl+Shift+C copies selected text and Ctrl+V pastes it.</p>
+<div class="inner"><h3 id="files">Files</h3><p>Press Ctrl+L to enter a path or Ctrl+F to filter the current folder. Ctrl+H shows hidden files and F2 renames the selection. Right-click a file, folder or app and choose <b>Create desktop link</b> to put a shortcut on the desktop. On main, Files adds multiple tabs, a breadcrumb bar, icon grid view, recursive subfolder search and Trash.</p>
+<h3 id="terminal">Terminal</h3><p>Type <code>help</code> to list commands. Tab completes names, Ctrl+Shift+C copies selected text and Ctrl+V pastes it. On main, Terminal supports tabs, color themes, reverse search, <code>~/.shlog</code> history and <code>~/.shrc</code> startup scripts.</p>
 <h3 id="editor">Text Editor</h3><p>Press Ctrl+T for a new tab, Ctrl+H to replace text and Ctrl+S to save. Four tabs share 256 KiB of text space. Larger files open read-only. After an unexpected exit, run <code>edit</code> without a filename to recover available drafts.</p>
 <h3 id="documents">Document Viewer</h3><p>Run <code>docview</code> for a two-page guide or drop a PDF, DOCX or ODT file into the window. Page Up and Page Down turn pages. Ctrl+F searches the current page. Office documents open in a reading layout.</p>
 <h3 id="images">Image Viewer and Brush</h3><p>Run <code>view</code> or open a BMP, PNG, JPEG or WebP file with Ctrl+O. Use the wheel to zoom and the arrow keys to browse the folder. Ctrl+E opens the original in Brush, even if the viewer shows a reduced preview. Save your drawing as PNG or WebP.</p>
 <h3 id="audio">Music Player</h3><p>Run <code>play</code> to start the player. Space pauses playback, R restarts it and Ctrl+M switches to the mini player. Open WAV, MP3, Ogg Vorbis or FLAC tracks, or load a local M3U, M3U8 or PLS playlist. If playback is silent, check your <a href="hardware.html#audio">audio device</a> and run <code>doremi</code> in Terminal to test output.</p>
-<h3 id="settings">Settings</h3><p>Press Win+I and open <b>Appearance</b>. Choose Sky, Pine, Sand or Lavanda, then click Apply. The wallpaper follows the theme by default. Choose a solid color, gradient or picture to keep it independent. Open <b>Taskbar</b> to show or hide tray icons.</p>
+<h3 id="settings">Settings</h3><p>Press Win+I and open <b>Appearance</b>. Choose a color palette and Light or Dark mode, then click Apply. On main, eight themes (Sky, Pine, Sunflare, Lavanda, Rose, Dune, Scarlet and Plate) pair with antialiased TrueType fonts, <b>Font Manager</b>, UI scaling, virtual workspaces and a three-zone configurable taskbar with pinned apps and auto-hide.</p>
 <p>Open <b>Settings &gt; Display &gt; Screen</b> for 16:9 resolutions. On supported virtual machines, choose <b>Automatic (fit VM window)</b> to follow the window size. Enable Auto-resize Guest Display in VirtualBox or Autofit Guest in VMware.</p>
-<p>Open <b>Settings &gt; Display &gt; Power</b> or run <code>settings power</code> to choose a power plan or set the screen saver and display sleep timers. On <a href="hardware.html#laptops">supported laptops</a>, click the battery icon to check charge, adjust brightness or see the highest reported temperature.</p>
-<p class="last">Start also includes Calculator, Find, <a href="#disks">Disk Manager</a>, System Information, Task Manager and About Ciel.</p></div>
+<p>Open <b>Settings &gt; Display &gt; Power</b> or run <code>settings power</code> to choose a power plan or set the screen saver and display sleep timers. On <a href="hardware.html#laptops">supported laptops</a>, click the battery icon to check charge, adjust brightness or see the highest reported temperature. On main, <b>Settings &gt; Network</b> also manages custom CA certificates, HTTP/HTTPS proxies and DNS servers.</p>
+<p class="last">Start also includes Calculator, Find, <a href="#disks">Disk Manager</a>, System Information, Task Manager, About Ciel and (on main) <b>Start &gt; Demos</b> with Hello Triangle, Hello Cube, Shader Toy, Fractals and Nyancat 3D.</p></div>
 </div>
 <div class="block" id="shell">
 <h2>Find a program in the shell</h2>

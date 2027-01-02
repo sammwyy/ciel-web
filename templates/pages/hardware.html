@@ -95,10 +95,10 @@
 <tr><th scope="row" class="row">BIOS VBE / std</th><td>Firmware framebuffer or Bochs DISPI</td><td class="end">QEMU, 32- and 16-bit color. CPU uploads with a software cursor.</td></tr>
 <tr class="alt"><th scope="row" class="row">VirtIO VGA</th><td>DMA transfers, asynchronous flush and hardware cursor</td><td class="end">QEMU, 32-bit output with a linear framebuffer fallback.</td></tr>
 <tr><th scope="row" class="row">VirtIO GPU</th><td>Standalone PCI device without VGA</td><td class="end">Primary display only, fixed boot resolution. No framebuffer fallback on device loss.</td></tr>
-<tr class="alt"><th scope="row" class="row">VirGL</th><td>Window copies, resize blits and solid fills</td><td class="end">QEMU GTK with OpenGL. No OpenGL interface for applications.</td></tr>
-<tr><th scope="row" class="row">VMware SVGA II</th><td>FIFO copy, fill and cursor if offered; GuestRPC resize requests</td><td class="end">QEMU video and simulated GuestRPC tests. Workstation not verified.</td></tr>
-<tr class="alt"><th scope="row" class="row">VBoxVGA / VBoxSVGA</th><td>DISPI and optional VBVA updates</td><td class="end">VirtualBox 7.2.8. Reverts to DISPI when the host cannot accept updates.</td></tr>
-<tr><th scope="row" class="row">VMSVGA</th><td>SVGA II framebuffer tracking</td><td class="end">VirtualBox 7.2.8 uses write tracking instead of the QEMU FIFO path.</td></tr>
+<tr class="alt"><th scope="row" class="row">VirGL</th><td>2D copies/blits, solid fills and <strong>VirGL 3D</strong> hardware rasterizer (main)</td><td class="end">QEMU <code>virtio-vga-gl</code> with host OpenGL. Drives <code>libgl.so.1</code> and 3D demos on the host GPU; falls back cleanly to software CPU rendering.</td></tr>
+<tr><th scope="row" class="row">VMware SVGA II</th><td>Extended FIFO 2D copy/fill, cursor, GuestRPC resize and <strong>SVGA3D</strong> (main)</td><td class="end">QEMU 2D FIFO + software fallback; enables SVGA3D when the hypervisor advertises 3D.</td></tr>
+<tr class="alt"><th scope="row" class="row">VBoxVGA / VBoxSVGA</th><td><strong>SVGA3D</strong> via hybrid PCI BAR layout on VBoxSVGA + 3D (main), or DISPI + VBVA 2D</td><td class="end">VirtualBox 7.2.8. Uses <code>svga.ko</code> when 3D is enabled on VBoxSVGA; otherwise hands off to VBVA/DISPI 2D.</td></tr>
+<tr><th scope="row" class="row">VMSVGA</th><td>SVGA II framebuffer tracking plus <strong>SVGA3D</strong> when 3D is enabled (main)</td><td class="end">VirtualBox 7.2.8 (Linux VM type for 3D). Falls back automatically to software 3D when disabled.</td></tr>
 <tr class="alt"><th scope="row" class="row">QXL</th><td>Primary VGA memory via DISPI</td><td class="end">QEMU with SPICE. No native QXL commands or secondary display.</td></tr>
 <tr><th scope="row" class="row">ATI Rage 128 Pro PF / Radeon RV100 QY</th><td>2D fills and overlapping copies in a 32-bit VBE mode</td><td class="end">QEMU and host models. Only 1002:5046 and 1002:5159, revision 00. No native mode changes, hardware cursor or 3D.</td></tr>
 <tr class="alt"><th scope="row" class="row">Intel GMA 950 / HD, other Radeon</th><td>BIOS VBE where available</td><td class="end">Use a firmware display mode or the text console.</td></tr>
@@ -140,11 +140,11 @@
 <tr class="alt"><th scope="row" class="row">AES-NI, PCLMULQDQ, SHA-NI</th><td>Accelerate AES, GHASH and SHA-224/256</td><td class="end">Optional. Software implementations remain available.</td></tr>
 <tr><th scope="row" class="row">TSC</th><td>Measure boot and I/O costs</td><td class="end">Cycle counts remain zero without TSC. PIT still keeps time.</td></tr>
 <tr class="alt"><th scope="row" class="row">MSR + PAT</th><td>Framebuffer write combining</td><td class="end">Also needs SSE, SSE2 and space for page tables. Default caching otherwise.</td></tr>
-<tr><th scope="row" class="row">Local APIC</th><td>Start secondary CPUs</td><td class="end">Single CPU with 8259 PIC when absent.</td></tr>
+<tr><th scope="row" class="row">Local APIC</th><td>Start secondary CPUs, per-AP ring-3 timers and wake IPIs</td><td class="end">Single CPU with 8259 PIC when absent.</td></tr>
 <tr class="alt"><th scope="row" class="row">ACPI MADT</th><td>Locate processors and APIC</td><td class="end">Only the boot CPU starts without a usable table.</td></tr>
-<tr><th scope="row" class="row">PIT / LAPIC</th><td>Idle scheduling</td><td class="end">1 kHz when active. Up to 50 ms idle, capped at 4 ms for polled USB input.</td></tr>
+<tr><th scope="row" class="row">PIT / LAPIC</th><td>Idle and multicore preemption</td><td class="end">1 kHz when active. Up to 50 ms idle on BSP (4 ms for polled USB); per-AP one-shot timers while running ring-3 code.</td></tr>
 </table>
-<p class="hint">Up to three extra CPUs can help with image previews and wallpaper rendering. The desktop, applications and filesystem stay on the boot CPU.</p>
+<p class="hint">On main, secondary CPUs execute ring-3 user processes in parallel (per-CPU GDT/TSS/FPU, soft affinity and work stealing) alongside kernel worker batches for previews and wallpapers, with a zero-overhead fast path on single-core machines. Filesystem and driver I/O remain serialized via the kernel lock and boot CPU.</p>
 </div>
 <div class="block" id="profiles">
 <h2><a class="more" href="{{ release.blob_url }}/README.md#memory-profiles">README &raquo;</a>Memory profiles</h2>
@@ -167,18 +167,19 @@
 </div>
 <div class="block" id="launcher">
 <h2>QEMU launcher options</h2>
-<p class="hint">These settings apply to <code>make run</code> in the source tree. For example, <code>make run MEM=8 CPUS=2 VGA=virtio</code>.</p><table class="index" cellspacing="0" cellpadding="0">
-<tr><th scope="row">ACCEL=auto</th><td>Try KVM when available and fall back to emulation. Otherwise use the QEMU defaults.</td></tr>
-<tr><th scope="row">ACCEL=kvm</th><td>Require KVM and expose the host CPU.</td></tr>
-<tr><th scope="row">ACCEL=tcg</th><td>Force software emulation.</td></tr>
-<tr><th scope="row">CPUS=1</th><td>One virtual CPU by default. Check the boot log for the number online.</td></tr>
-<tr><th scope="row">VGA unset</th><td>Prefer VirtIO VGA for local windows when available. Use standard VGA for headless and VNC runs.</td></tr>
+<p class="hint">These settings apply to <code>make run</code> and <code>make runhigh</code> in the source tree. Combine overrides as needed, for example <code>make run MEM=8 CPUS=2 VGA=virtio</code> or <code>CPUS=8 make runhigh</code>.</p><table class="index" cellspacing="0" cellpadding="0">
+<tr><th scope="row">make run</th><td>Classic constrained PC profile (256 MiB RAM, 1 Pentium III core, 8 MiB VRAM, 2D/software).</td></tr>
+<tr><th scope="row">make runhigh</th><td>High-resource profile on main (4 GiB RAM, all host CPU cores with KVM, <code>virtio-vga-gl</code> with 1 GiB VirGL 3D host memory).</td></tr>
+<tr><th scope="row">ACCEL=auto / kvm / tcg</th><td>Try KVM with fallback to emulation (<code>auto</code>), require KVM with <code>-cpu host</code> (<code>kvm</code>), or force software emulation (<code>tcg</code>).</td></tr>
+<tr><th scope="row">CPUS</th><td>Virtual CPU count (<code>1</code> in <code>make run</code>, host core count up to <code>32</code> in <code>make runhigh</code>). Check the boot log for <code>CPUs online</code>.</td></tr>
+<tr><th scope="row">VRAM / HOSTMEM</th><td>Video memory budget (<code>VRAM=8</code> MiB in <code>make run</code>; <code>HOSTMEM=1024</code> MiB VirGL host memory in <code>make runhigh</code>).</td></tr>
+<tr><th scope="row">VGA</th><td>Prefer VirtIO VGA for local windows (or <code>std</code>/<code>vmware</code>); <code>make runhigh</code> selects <code>VGA=virgl</code> with GTK GL zoom-to-fit.</td></tr>
 </table>
 
 </div>
 <div class="block" id="checks">
 <h2>Check an active driver</h2>
-<div class="inner"><p>Open <b>Task Manager &gt; Devices</b> for PCI devices and their drivers. Switch to <b>Graphics</b> to inspect the renderer and cursor.</p>
+<div class="inner"><p>Open <b>Task Manager &gt; Devices</b> for PCI devices and their drivers, <b>Performance</b> for per-core CPU utilization and SMP AP dispatches, and <b>Graphics</b> for VRAM, GPU engine and 3D utilization %, active 3D renderer (<code>VirGL 3D</code>, <code>SVGA3D</code> or <code>Software (CPU)</code>), draws/s and triangles/s.</p>
 <p>After <code>make run</code>, open <code>build/ciel-serial.log</code>. On a development build, compare the ID and revision in <code>[pci ]</code> with the <a href="{{ site.main_blob_url }}/docs/hardware-catalog.md">hardware catalog</a>. Check <code>[mod ]</code> for modules that loaded or failed. The catalog lists built-in drivers, modules, DMA reservations, tests, limits and commits.</p>
 <p>If boot stops at the diagnostic console, check <code>[disk]</code> and <code>[root]</code>. Use <code>retry</code> to restart the shell on a mounted system volume. If the CD is missing or attached twice, leave one copy attached and run <code>reboot</code>.</p>
 <p><a href="{{ release.blob_url }}/docs/hardware.md#verification">Verification commands</a> &nbsp; &middot; &nbsp; <a href="{{ release.blob_url }}/docs/live.md#virtualbox">VirtualBox notes</a> &nbsp; &middot; &nbsp; <a href="{{ release.blob_url }}/docs/live.md#vmware-workstation">Workstation notes</a></p><a href="#requirements">Back to system requirements &raquo;</a></div>

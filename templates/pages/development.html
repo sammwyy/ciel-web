@@ -14,7 +14,7 @@
 <h2>Build Ciel on Linux</h2>
 <div class="inner"><p>Use the <a href="{{ release.source_zip_url }}">Ciel {{ release.version }} source ZIP</a> or the latest <a href="{{ site.main_zip_url }}">main</a>. Unpack the archive and open a terminal at its root.</p><p>Install GNU Make, GCC with 32-bit libgcc, Clang, Binutils with i386pep support, NASM, Python 3.11 or newer, xorriso and QEMU for x86. See the <a href="{{ release.blob_url }}/docs/guide.md#boot">Fedora package list</a>.</p><pre>make -j"$(nproc)"
 qemu-system-i386 -m 16 -vga std -boot d -cdrom build/ciel.iso</pre>
-<p>The normal build writes <code>build/ciel.iso</code>. For audio, networking and VirtIO RNG, use <code>make run MEM=8</code>. The launcher's USB image needs qemu-img and dosfstools.</p>
+<p>The normal build writes <code>build/ciel.iso</code>. For audio, networking and VirtIO RNG, use <code>make run</code> (classic 256 MiB / 1-core / 8 MiB VRAM profile, or <code>make run MEM=8</code> for an 8 MiB test) or <code>make runhigh</code> (4 GiB RAM, all host CPU cores with KVM, and VirGL 3D). The launcher's USB image needs qemu-img and dosfstools.</p>
 <p>For downloads larger than RAM, install e2fsprogs and run <code>make run DATA=disk</code>. Save to your home directory. QEMU discards the 128 MiB EXT2 disk on exit. Use <code>DATA=ram</code> for a RAM-only home.</p>
 <h3 id="sizes">Development build sizes</h3>
 <p class="last">The <a href="{{ site.main_blob_url }}/docs/hardware-catalog.md#release-measurements">hardware catalog</a> records these sizes for the driver changes through <code>{{ dev.commit }}</code>, built with {{ dev.toolchain }}. See <a href="download.html#verify">Verify your download</a> for the {{ release.version }} ISO.</p></div>
@@ -39,10 +39,10 @@ qemu-system-i386 -m 16 -vga std -boot d -cdrom build/ciel-test.iso</pre><p class
 <div class="block" id="libraries">
 <h2><a class="more" href="{{ site.main_blob_url }}/docs/programs.md#format-libraries">Library reference &raquo;</a>SDK libraries on main</h2>
 <table class="index" cellspacing="0" cellpadding="0">
-<tr><th scope="row">Desktop</th><td>Native menus, dialogs, multiple windows and <a href="{{ site.main_blob_url }}/docs/programs.md#file-drag-and-drop">file drag &amp; drop</a>. A drag carries paths rather than file contents and leaves the clipboard alone.</td></tr>
+<tr><th scope="row">Desktop &amp; 3D</th><td>Standalone ring-3 desktop server (<code>desktop.elf</code>), native menus, dialogs, multiple windows, <a href="{{ site.main_blob_url }}/docs/programs.md#file-drag-and-drop">file drag &amp; drop</a>, and shared <code>libgl.so.1</code> with hardware VirGL 3D / SVGA3D acceleration and CPU fallback.</td></tr>
 <tr><th scope="row">Data formats</th><td>Read INI, JSON and XML incrementally. Write INI and JSON. Unicode helpers handle normalization and grapheme boundaries.</td></tr>
 <tr><th scope="row">Compression</th><td>Stream ZIP and TAR archives, including compressed TAR files. Codecs cover DEFLATE, bzip2, LZMA, XZ and Zstandard.</td></tr>
-<tr><th scope="row">Images and text</th><td>Scale JPEG and PNG during decoding and rasterize fonts with libfont. The document libraries read PDF, DOCX and ODT.</td></tr>
+<tr><th scope="row">Images and text</th><td>Scale JPEG and PNG during decoding and rasterize 4-bit antialiased TrueType fonts with shared <code>libfont.so.1</code>. The document libraries read PDF, DOCX and ODT.</td></tr>
 <tr><th scope="row">Networking</th><td>IPv4 and IPv6 sockets, DNS and verified HTTPS. The command-line clients can request gzip and resume interrupted transfers when the server supports it.</td></tr>
 </table>
 <p class="hint"><a href="desktop.html#browser">Surftable</a> uses separate HTML and CSS libraries to read markup and apply styles without running scripts.</p>
