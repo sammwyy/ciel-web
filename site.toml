@@ -6,12 +6,12 @@ author = "sammwy"
 author_url = "https://sammwy.com/"
 
 [release]
-version = "1.3.0"
-date = "30 Dec 2026"
-iso_filename = "ciel-1.3.0.iso"
-iso_size_mib = "8.61 MiB"
-iso_bytes = 9025536
-iso_sha256 = "7eb3210103d99fc82c5d7ad28344ee01a174020c8534e1be29871d2a43ae0d0c"
+version = "1.4.0"
+date = "2 Jan 2027"
+iso_filename = "ciel-1.4.0.iso"
+iso_size_mib = "10.21 MiB"
+iso_bytes = 10704896
+iso_sha256 = "72683221dde4eba42f0c5747bb3a282829b63b489a2e601e1bcf549a848d6ab8"
 
 [screenshots]
 desktop_version = "1.2.0"
@@ -23,7 +23,7 @@ surftable_full = "img/surftable.png"
 surftable_thumb = "img/surftable-small.png"
 
 [dev]
-commit = "de24527"
+commit = "ce2a442"
 toolchain = "GCC 15.2.1 and GNU ld 2.44"
 qemu_version = "QEMU 9.2.4"
 free_ram_8m_bare_kib = 4060
@@ -55,32 +55,32 @@ href = "desktop.html"
 
 [[dev.build_sizes]]
 component = "Kernel in memory"
-bytes = 860817
+bytes = 710201
 description = "Code, data and zero-filled BSS"
 
 [[dev.build_sizes]]
 component = "Flat kernel"
-bytes = 610944
+bytes = 590460
 description = "Boot image payload without BSS"
 
 [[dev.build_sizes]]
 component = "32 driver modules"
-bytes = 355268
+bytes = 366496
 description = "ELF files before ISO padding"
 
 [[dev.build_sizes]]
 component = "CDI2 index"
-bytes = 3636
-description = "72 match slots and 4 dependencies"
+bytes = 3640
+description = "73 match slots and 4 dependencies"
 
 [[dev.build_sizes]]
 component = "Production ISO"
-bytes = 5771264
+bytes = 9326592
 description = "Live system without test fixtures"
 
 [[dev.build_sizes]]
 component = "Test ISO"
-bytes = 8407040
+bytes = 12554240
 description = "System with tests and fixtures"
 
 [[dev.ram_measurements]]
